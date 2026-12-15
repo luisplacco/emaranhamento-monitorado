@@ -162,3 +162,16 @@ A reexportação do banco SQLite produziu o mesmo SHA-256. Em 256
 qubits, os 64 ensaios de 8% conservaram o bit emaranhado até 4N.
 Em 16%, foram 13 de 64. Em 24%, todos purificaram antes do fim
 da janela. Publiquei o CSV e os controles de leitura dessa memória.
+
+## 13 · Figura estática para conferir a análise
+
+Montei quatro painéis a partir do JSON. O primeiro mostra a
+entropia por qubit, o segundo abre a vizinhança do cruzamento de
+I₃, o terceiro mostra a mudança pareada entre 2N e 4N, e o quarto
+mostra a referência em 256 qubits. Os pontos da varredura levam
+barras de bootstrap de 95%. As curvas de referência mostram a
+fração observada a cada N/4 camadas.
+
+Renderizei uma prévia antes da coleta completa para conferir
+eixos, unidades, zero e legenda. O PDF final usa apenas o resumo
+da coleta completa.
