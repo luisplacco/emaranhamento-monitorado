@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from experimentos.referencia import TAMANHOS, TAXAS
 from experimentos.varrer import condicoes
 from monitorado.circuito import semente_de
 
@@ -82,14 +83,22 @@ def cruzar(tabela, bootstrap):
     return resultados
 
 
-def resumir_referencia(caminho):
+def resumir_referencia(caminho, *, parcial=False):
+    plano = {(n, p): repeticoes for n, repeticoes in TAMANHOS for p in TAXAS}
     grupos = defaultdict(list)
+    vistos = set()
     with caminho.open(encoding="utf8", newline="") as f:
         for row in DictReader(f):
-            n, p, t, c, l = (int(row[k]) for k in ("n", "p_ppm", "primeira_purificacao", "censurada", "limite"))
-            if l != 4 * n or n <= 0 or not 1 <= t <= l or c not in (0, 1) or (c and t != l):
+            n, p, i, t, c, limite = (int(row[k]) for k in
+                                     ("n", "p_ppm", "trajetoria", "primeira_purificacao", "censurada", "limite"))
+            chave = n, p, i
+            if (not 0 <= i < plano.get((n, p), 0) or chave in vistos or limite != 4 * n
+                    or not 1 <= t <= limite or c not in (0, 1) or (c and t != limite)):
                 raise ValueError("História de referência inconsistente.")
+            vistos.add(chave)
             grupos[n, p].append((t, bool(c)))
+    if not parcial and len(vistos) != sum(plano.values()):
+        raise ValueError("O ensaio de referência não está completo.")
     saida = []
     for (n, p), linhas in sorted(grupos.items()):
         t, censurada = np.array(linhas).T
@@ -133,9 +142,10 @@ def main():
         if grupo == "principal":
             principais[n, p] = item
             boot[n, p] = i3
+    referencia = (resumir_referencia(args.referencia, parcial=args.parcial)
+                  if args.referencia.exists() else [])
     saida = {"parcial": args.parcial, "replicas": args.replicas, "condicoes": linhas,
-             "cruzamentos": cruzar(principais, boot),
-             "referencia": resumir_referencia(args.referencia) if args.referencia.exists() else []}
+             "cruzamentos": cruzar(principais, boot), "referencia": referencia}
     args.saida.parent.mkdir(parents=True, exist_ok=True)
     args.saida.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "\n",
                           encoding="utf8", newline="\n")

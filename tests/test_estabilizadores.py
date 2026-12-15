@@ -36,3 +36,17 @@ class Entropias(unittest.TestCase):
         self.assertTrue(tabela.medir(1))
         self.assertFalse(tabela.medir(0))
         self.assertEqual(tabela.entropia([0]), 0)
+
+    def test_entropia_media_exata_de_uma_porta_uniforme(self):
+        # Há 15 subespaços estabilizadores de dois qubits sem fases.
+        # Nove são produto (3 eixos de Pauli em cada qubit) e seis têm S=1.
+        somas = [0] * 4
+        for i in range(len(mapas())):
+            for mascara in range(4):
+                tabela = Tabela(2)
+                tabela.porta(0, 1, i)
+                for q in range(2):
+                    if mascara & (1 << q):
+                        tabela.medir(q)
+                somas[mascara] += tabela.entropia([0])
+        self.assertEqual(somas, [288, 0, 0, 0])

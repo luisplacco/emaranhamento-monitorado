@@ -1,8 +1,10 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from experimentos.analisar import cruzamentos, estatisticas
+from experimentos.analisar import cruzamentos, estatisticas, resumir_referencia
 
 
 class Inferencia(unittest.TestCase):
@@ -16,3 +18,18 @@ class Inferencia(unittest.TestCase):
         self.assertEqual(cruzamentos([0., 1., 2.], [-1, 1, -1]), [0.5, 1.5])
         self.assertEqual(cruzamentos([0., 1., 2.], [1, 0, 1]), [1.0])
         self.assertIsNone(cruzamentos([0., 1.], [0, 0]))
+
+    def test_sobrevivencia_distingue_evento_final_de_censura(self):
+        with TemporaryDirectory() as pasta:
+            entrada = Path(pasta) / "referencia.csv"
+            cabecalho = "n,p_ppm,trajetoria,primeira_purificacao,censurada,limite\n"
+            dados = "16,80000,0,64,0,64\n16,80000,1,64,1,64\n"
+            entrada.write_text(cabecalho + dados, encoding="utf8")
+            resumo = resumir_referencia(entrada, parcial=True)[0]
+            self.assertEqual(resumo["sobrevivencia"], [1.0] * 16 + [0.5])
+            self.assertEqual(resumo["tempo_restrito_por_n"], 4.0)
+            with self.assertRaisesRegex(ValueError, "não está completo"):
+                resumir_referencia(entrada)
+            entrada.write_text(cabecalho + dados + dados, encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "inconsistente"):
+                resumir_referencia(entrada, parcial=True)

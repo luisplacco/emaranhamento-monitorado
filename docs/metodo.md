@@ -57,11 +57,30 @@ e a comparação entre tempos deve preservar o pareamento.
 
 O oráculo denso de teste aplica as portas elementares diretamente às
 amplitudes complexas. Ele sorteia cada resultado de medida pela
-regra de Born, normaliza o vetor projetado e calcula S pelas
+regra de Born, normaliza o vetor projetado e calcula S pelos
 valores singulares da matriz bipartida. A auditoria compara 11.040
 entropias de estados entre quatro e oito qubits e verifica quais
 projeções têm resultado aleatório. Um anel de 512 qubits exigiria
 2^512 amplitudes pelo cálculo direto.
+
+## Controle analítico de dois qubits
+
+Um estado estabilizador puro de dois qubits, sem os sinais, é
+especificado por um subespaço isotrópico de dimensão dois em quatro
+coordenadas binárias. Há 15 subespaços. Para contar, escolha um dos 15
+vetores não nulos, depois um dos seis vetores independentes que
+comutam com ele. Cada subespaço contém seis bases ordenadas.
+
+Nove subespaços são produto, um para cada par de eixos locais de
+Pauli em {X, Y, Z}. Cada um dos outros seis tem um bit de entropia
+de emaranhamento. O grupo simplético age transitivamente sobre os
+subespaços, de modo que cada um aparece 48 vezes entre as 720 portas
+aplicadas a |00⟩. O teste exaustivo recupera as 288 saídas emaranhadas.
+
+Uma medição projetiva local deixa um estado produto nesse par.
+Se cada qubit é medido de forma independente com probabilidade p
+logo depois da porta, a entropia média exata do primeiro é
+(2/5)(1 − p)² bits. O teste enumera as quatro máscaras de medida.
 
 ## Referências
 

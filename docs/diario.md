@@ -84,3 +84,17 @@ varredura e da referência. Conferi a mudança de camada, a volta
 para a última camada, a troca do observável e as tabelas.
 A primeira publicação inclui as testemunhas completas. Os dados
 da varredura entram após o fim da execução e a auditoria dos CSVs.
+
+## 07 · Controles analíticos e dos arquivos
+
+Enumerei os 720 mapas aplicados a |00⟩ para comparar a entropia com
+um cálculo independente. A contagem dá 288 pares emaranhados.
+Uma medida em qualquer um dos dois qubits zera a entropia. Isso
+confere a expressão (2/5)(1 − p)² para uma camada de dois qubits.
+
+Enrijeci a validação do CSV da referência. Uma linha deve ter
+tamanho, taxa e índice esperados, e o índice só pode aparecer uma
+vez em cada condição. Confirmei o caso de fronteira usando uma
+purificação na última camada e uma trajetória censurada nessa
+mesma camada. Ambas contribuem com 4N para o tempo restrito,
+mas só a censurada permanece emaranhada no último instante.
