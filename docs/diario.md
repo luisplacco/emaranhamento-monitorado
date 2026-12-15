@@ -53,3 +53,19 @@ Separei os sorteios para auditar o papel da geometria. No
 calendário de p=16% e 64 camadas, as 96 sequências deram extremos
 de 1 e 7 bits, apesar de o corte geométrico dar 8. Guardei
 os locais das medidas, as duas sementes e os fios do corte.
+
+## 05 · Memória quântica e incerteza
+
+Acrescentei um qubit de referência emaranhado com o anel. As portas
+atuam só no anel. Verifiquei os extremos: sem medidas, o bit de
+emaranhamento dura até o fim da janela; com todas as medidas, ele
+desaparece na primeira camada monitorada. O experimento registra
+se o tempo de purificação foi observado ou censurado.
+
+Implementei os intervalos com reamostragem das trajetórias
+independentes. Para comparar 2N e 4N, calculei a diferença dentro
+de cada trajetória antes da reamostragem. Um teste usa diferenças
+iguais sob trajetórias distintas e recupera intervalo de largura
+zero. O diagnóstico de cruzamento conserva raízes múltiplas,
+ausência de raiz e platôs em vez de escolher a interseção mais
+conveniente.
