@@ -150,3 +150,15 @@ o HTML com Node.js 24. A rotina regenera os calendários e os
 cortes e compara o JSON produzido com o arquivo publicado.
 Quando o resumo da varredura estiver no repositório, ela também
 refaz a análise dos CSVs e compara o resultado byte a byte.
+
+O primeiro acionamento encerrou antes de iniciar o runner. A
+receita ficou disponível por execução manual. Os testes, a
+regeneração de arquivos e a montagem foram conferidos localmente.
+
+## 12 · Ensaio de memória completo
+
+Conferi 3.456 índices, completos e únicos, no CSV de referência.
+A reexportação do banco SQLite produziu o mesmo SHA-256. Em 256
+qubits, os 64 ensaios de 8% conservaram o bit emaranhado até 4N.
+Em 16%, foram 13 de 64. Em 24%, todos purificaram antes do fim
+da janela. Publiquei o CSV e os controles de leitura dessa memória.
