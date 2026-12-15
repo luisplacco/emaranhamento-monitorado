@@ -202,3 +202,19 @@ Usei um polinômio sintético com p★=15,95% e ν=1,30 para conferir
 o algoritmo. O teste recuperou os dois parâmetros e o resíduo
 numérico ficou abaixo de 10⁻¹⁰. A análise real separa os pontos
 de N=256 reservados para o teste de previsão.
+
+## 16 · Coleta e reprodução dos arquivos
+
+A varredura terminou em cerca de 1h04 com dois processos de
+simulação. O banco registrou 11.668 chaves únicas. A exportação
+final e uma segunda exportação produziram o mesmo CSV byte a
+byte. Confirmei a integridade dos dois bancos locais e a
+presença dos controles em cada tamanho previsto.
+
+Reexecutei seis trajetórias da varredura, incluindo uma de
+512 qubits, e três da referência. Comparei os observáveis,
+a contagem de medidas e a censura com os arquivos publicados.
+Num plano curto, executei 4 trajetórias e retomei as 12 faltantes.
+O CSV coincidiu com o da execução direta de todas as 16, que
+usou um único processo. Refiz as duas análises estatísticas
+e conferi que os JSONs ficaram idênticos em execuções repetidas.
