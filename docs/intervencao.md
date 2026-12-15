@@ -27,6 +27,10 @@ Entre as 248 remoções, a cota ficou em 8 bits para 246 e subiu a 9
 para duas. Restaurar um fio aumenta sua capacidade, então nenhum
 corte do grafo pode ficar mais barato.
 
+A medida é local no instante da projeção. O experimento compara
+a entropia depois das camadas seguintes, que incluem portas
+atravessando a fronteira entre a meia cadeia e seu complemento.
+
 ## A diferença cabe em um bit
 
 Represente duas trajetórias estabilizadoras puras por seus subespaços

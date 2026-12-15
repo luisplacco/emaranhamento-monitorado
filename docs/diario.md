@@ -218,3 +218,20 @@ Num plano curto, executei 4 trajetórias e retomei as 12 faltantes.
 O CSV coincidiu com o da execução direta de todas as 16, que
 usou um único processo. Refiz as duas análises estatísticas
 e conferi que os JSONs ficaram idênticos em execuções repetidas.
+
+## 17 · Relatório e publicação
+
+O relatório põe lado a lado as taxas de 6%, 16% e 20%. Mostra
+o cruzamento interno perto de 16% e situa o encontro adicional
+em 20%, onde as duas amostras maiores deram I₃ igual a zero.
+Inclui o teste com 256 qubits fora do ajuste, a sensibilidade
+do expoente e as amostras exploratórias de 512 qubits.
+
+Os 19 testes passaram. Conferi a figura renderizada e executei
+o JavaScript do HTML final com controles e tabelas de teste,
+incluindo as quatro condições de 512 qubits. A versão 1.0
+publica o HTML autônomo, a figura e os hashes dos dados.
+
+- [Relatório experimental](resultados.md)
+- [Reconstrução da coleta e da página](HANDOFF.md)
+- [Versão 1.0 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.0.0)

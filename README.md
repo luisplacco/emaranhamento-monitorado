@@ -5,6 +5,18 @@ emaranhamento e medidas que podem desfazê-lo. O simulador acompanha estados
 estabilizadores, uma representação que permite estudar cadeias grandes sem
 guardar todas as amplitudes do estado.
 
+## Resultados
+
+A varredura reúne 11.668 trajetórias, com uma exploração em
+512 qubits. Em 256 qubits, a entropia média de meia cadeia caiu
+de 55,78 bits a 6% de medição para 6,53 bits a 16%. O cruzamento
+de I₃ e os ajustes em escala finita localizam a vizinhança de 16%.
+As janelas de taxa e profundidade deslocam o expoente ajustado.
+
+[Relatório experimental](docs/resultados.md) ·
+[Dados e esquema](dados/README.md) ·
+[Figura em PDF](dados/figura.pdf)
+
 ## Laboratório
 
 [Abra o laboratório no navegador](https://luisplacco.github.io/emaranhamento-monitorado/).
@@ -18,6 +30,7 @@ O corte geométrico fornece a mesma cota de 8 bits para os dois casos.
 - [O efeito de retirar uma medida](docs/intervencao.md)
 - [Quanto tempo a referência permanece emaranhada](docs/referencia.md)
 - [Diário com as decisões e validações de cada etapa](docs/diario.md)
+- [Como reproduzir os experimentos](docs/HANDOFF.md)
 
 Com Node.js 22 ou superior, `node web/build.mjs` monta
 `dist/emaranhamento.html`, que também abre sem conexão. No Windows, o
