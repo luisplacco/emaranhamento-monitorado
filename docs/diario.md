@@ -40,3 +40,16 @@ de cada trajetória inclui a semente, o tamanho, a taxa e o índice.
 O SQLite conserva as chaves concluídas, inclusive após interrupção.
 Testei que repetir uma chave reproduz a trajetória e que o banco
 registra uma única linha quando recebe a mesma chave duas vezes.
+
+## 04 · Cota geométrica
+
+Modelei as portas como nós e os fios de dimensão dois como arestas
+de custo um. Uma medida projetiva divide o fio em duas peças de
+dimensão um. Testei o corte por fluxo contra todos os cortes de
+uma rede curta e conferi que a entropia fica abaixo da cota nas
+trajetórias de 4, 8 e 12 qubits.
+
+Separei os sorteios para auditar o papel da geometria. No
+calendário de p=16% e 64 camadas, as 96 sequências deram extremos
+de 1 e 7 bits, apesar de o corte geométrico dar 8. Guardei
+os locais das medidas, as duas sementes e os fios do corte.
