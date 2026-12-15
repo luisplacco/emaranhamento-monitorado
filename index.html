@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Um laboratório sobre emaranhamento e medidas em circuitos Clifford.">
+<title>Emaranhamento monitorado</title>
+<style>* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 16px; color: #222; background: white; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1020px; margin: auto }
+h1 { margin: 0; font-size: 1.75rem }
+h2 { margin: 0; font-size: 1.15rem }
+p { margin: .5em 0 }
+nav, .controles, #tamanhos, #legenda-memoria { display: flex; flex-wrap: wrap; gap: 6px 14px }
+section, footer { border-top: 1px solid #bbb; margin-top: 16px; padding-top: 12px }
+.controles { margin: 8px 0; align-items: center }
+.controles label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px }
+button, input, select { font: inherit }
+select { max-width: 100% }
+button, summary { cursor: pointer }
+.comparacao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+figure { margin: 8px 0 }
+figcaption { font-weight: bold }
+canvas { display: block; width: 100%; height: 235px }
+#calendario { height: 260px }
+.unidades { font-size: .9rem }
+table { width: 100%; border-collapse: collapse; font-size: .9rem }
+th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left }
+td { text-align: right; font-variant-numeric: tabular-nums }
+.cor-a { color: #185486 }
+.cor-b { color: #ab461f }
+@media (max-width: 720px) { .comparacao { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Emaranhamento monitorado</h1>
+  <p>Portas entre vizinhos espalham a informação quântica. Medidas locais disputam esse efeito.</p>
+  <nav aria-label="Seções">
+    <a href="#testemunha">Comparar circuitos</a>
+    <a id="link-varredura" href="#varredura" hidden>Varredura</a>
+    <a id="link-memoria" href="#memoria" hidden>Referência</a>
+    <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/metodo.md">Método</a>
+  </nav>
+</header>
+
+<section id="testemunha" aria-labelledby="comparar">
+  <h2 id="comparar">Mesmas medidas, duas trajetórias</h2>
+  <p>Os dois circuitos medem os mesmos qubits nas mesmas camadas. Só as portas são diferentes.</p>
+  <div class="controles">
+    <label>Probabilidade de medição <select id="caso"></select></label>
+    <label>Camada <input id="camada" type="range" min="1" max="64" value="64">
+      <output id="camada-valor" for="camada"></output>
+    </label>
+    <button id="camada-final" type="button">Ir para a última camada</button>
+  </div>
+  <div class="comparacao">
+    <figure>
+      <figcaption>Calendário de medidas no anel</figcaption>
+      <canvas id="calendario" role="img"></canvas>
+      <p class="unidades">As colunas são camadas. As linhas são qubits. Escuro indica medida em Z e vermelho marca os fios do corte mínimo final.</p>
+    </figure>
+    <figure>
+      <figcaption>Entropia de meia cadeia (bits)</figcaption>
+      <canvas id="testemunhas-grafico" role="img"></canvas>
+      <table>
+        <thead><tr><th scope="col">Na camada selecionada</th><th scope="col">Bits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="cor-a">●</span> Trajetória A</th><td id="sa"></td></tr>
+          <tr><th scope="row"><span class="cor-b">●</span> Trajetória B</th><td id="sb"></td></tr>
+          <tr><th scope="row">Cota do corte mínimo</th><td id="cota"></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/corte.md">Demonstração da cota e sementes</a></p>
+</section>
+
+<section id="varredura" aria-labelledby="titulo-varredura" hidden>
+  <h2 id="titulo-varredura">Portas e medidas em disputa</h2>
+  <p id="n-trajetorias"></p>
+  <div class="controles">
+    <label>Observável <select id="observavel">
+      <option value="s">Entropia de meia cadeia em 4N</option>
+      <option value="i3" selected>I₃ em 4N</option>
+      <option value="deriva_s">Mudança da entropia entre 2N e 4N</option>
+      <option value="deriva_i3">Mudança de I₃ entre 2N e 4N</option>
+    </select></label>
+    <div id="tamanhos" role="group" aria-label="Tamanhos do anel"></div>
+  </div>
+  <figure>
+    <figcaption id="legenda-varredura">Informação mútua tripartida (bits)</figcaption>
+    <canvas id="curvas" role="img"></canvas>
+    <p class="unidades">Probabilidade de medição por qubit e por camada (%). As barras são intervalos de bootstrap de 95%.</p>
+  </figure>
+  <details>
+    <summary>Tabela das médias e intervalos</summary>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Medição</th><th scope="col">Média</th><th scope="col">Intervalo</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="curvas-tabela"></tbody>
+    </table>
+  </details>
+  <details id="exploracao" hidden>
+    <summary>Exploração em 512 qubits</summary>
+    <p>Oito trajetórias por taxa. A tabela mostra a entropia de meia cadeia em 4N (bits).</p>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Medição</th><th scope="col">Média</th><th scope="col">Intervalo</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="grande-tabela"></tbody>
+    </table>
+  </details>
+</section>
+
+<section id="memoria" aria-labelledby="titulo-memoria" hidden>
+  <h2 id="titulo-memoria">Quanto tempo a referência permanece emaranhada?</h2>
+  <div class="controles"><label>Probabilidade de medição <select id="taxa-memoria"></select></label></div>
+  <div id="legenda-memoria"></div>
+  <figure>
+    <figcaption>Fração das trajetórias ainda emaranhadas com a referência (%)</figcaption>
+    <canvas id="memoria-grafico" role="img"></canvas>
+    <p class="unidades">Camadas monitoradas divididas pelo tamanho do anel. A última observação ocorre em 4N.</p>
+  </figure>
+  <details>
+    <summary>Fração ainda emaranhada até 4N</summary>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Emaranhada em 4N</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="memoria-tabela"></tbody>
+    </table>
+  </details>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/referencia.md">Preparo da referência e censura</a></p>
+</section>
+<footer>
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado/tree/main/dados">Dados</a> ·
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/diario.md">Diário do experimento</a> ·
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado">Código-fonte</a>
+</footer>
+</main>
+<script>"use strict";
+const resumo = {"condicoes":[],"referencia":[]};
+const testemunhas = [{"n":24,"profundidade":64,"p_ppm":70000,"geometria":0,"candidatos":96,"mestre":20261215,"medidas":[8,16386,72,8960,8192,4128,1,2097664,395776,2,0,278544,1048576,17,0,344088,2097664,16,9437217,10551296,65,0,8216,1048576,4325376,0,4096,16392,32,272,266240,32803,0,0,4096,8388624,1,128,18448,528392,2099456,0,1051665,262160,262145,32,2097152,0,8388641,35201,0,160,17,0,17408,0,1024,327680,524290,8192,295040,2097152,5242884,2621440],"corte_por_camada":[0,4,4,6,6,6,6,9,9,9,9,9,9,9,9,9,8,8,8,8,8,9,8,10,8,9,8,10,10,9,9,7,7,10,10,10,10,10,9,9,8,9,7,9,8,10,10,10,10,7,7,9,8,10,9,9,9,10,10,9,9,9,8,8],"fios_do_corte_final":[[59,16],[59,17],[60,19],[60,20],[61,14],[62,13],[63,12],[63,23]],"menor":{"indice":58,"entropias":[0,2,2,2,1,1,1,3,2,2,2,5,5,5,5,6,5,5,5,6,6,6,5,5,5,6,6,5,5,5,5,4,4,7,7,7,7,7,7,8,5,6,4,5,4,4,4,5,5,5,5,5,5,7,6,7,7,7,6,5,4,6,6,4],"semente":"279399727036916887191465554825132730205"},"maior":{"indice":6,"entropias":[0,2,2,3,2,3,3,4,4,5,5,7,7,5,5,5,5,7,7,5,4,5,5,6,6,5,5,6,6,7,7,7,7,7,7,8,7,7,6,7,6,6,6,7,6,6,6,8,7,6,6,7,7,9,9,9,8,9,9,9,8,9,8,8],"semente":"247714513851311024433157741271271707562"},"entropias_finais":[7,6,5,7,7,7,8,5,5,7,7,6,6,7,7,5,5,6,7,7,6,6,6,7,7,7,6,6,6,7,7,6,5,5,5,7,6,6,6,6,6,5,6,5,8,6,7,5,6,5,5,7,6,6,7,6,7,7,4,7,6,7,5,7,7,5,7,7,6,8,6,6,6,7,5,7,6,6,5,5,6,4,6,7,4,6,6,6,7,5,8,5,6,5,7,7]},{"n":24,"profundidade":64,"p_ppm":160000,"geometria":1,"candidatos":96,"mestre":20261215,"medidas":[6438920,8388736,196,6422784,627665,1098800,65552,262722,74816,132105,9699840,9961488,8388608,9286,541992,2228225,12292,65568,6096917,10493960,262144,1056795,266304,0,14745620,0,524416,294952,524337,148737,398465,708608,12724745,557313,278528,8388866,58136,9437764,262432,32784,1060864,4325920,8462596,6400,4260097,24658,576,460834,1311168,512,10520728,6294528,1147520,557064,20738,16385,1048640,5587072,131077,10240,1361,98,4101,2752584],"corte_por_camada":[0,2,2,5,5,7,7,7,7,7,6,6,6,8,6,6,6,8,6,5,5,7,7,9,8,9,8,9,7,6,6,6,4,4,4,7,7,6,6,6,6,7,7,8,8,8,8,7,6,7,6,6,6,8,8,8,8,7,7,8,7,6,6,8],"fios_do_corte_final":[[60,7],[61,9],[62,1],[62,5],[62,10],[63,0],[63,4],[63,11]],"menor":{"indice":4,"entropias":[0,1,1,2,1,2,2,3,2,2,2,3,3,5,4,3,3,3,1,0,0,1,1,3,1,3,3,5,5,4,4,5,4,2,2,3,2,2,2,3,3,3,2,1,1,1,1,1,1,3,1,2,2,3,2,2,2,3,3,2,1,1,1,1],"semente":"127992708476908313387214799126177130636"},"maior":{"indice":90,"entropias":[0,1,1,1,0,0,0,1,0,1,1,1,1,2,2,3,2,4,4,3,3,4,3,4,4,4,4,5,4,5,3,4,2,1,1,2,2,1,1,1,1,3,2,3,2,3,3,2,1,3,2,1,1,3,3,2,2,4,4,5,5,6,6,7],"semente":"64123074522323326347316830475772602861"},"entropias_finais":[3,3,4,4,1,4,5,3,3,4,4,2,3,3,2,3,4,5,3,2,4,2,4,4,3,6,4,5,4,3,3,3,2,2,3,3,3,4,1,5,6,3,3,6,4,2,4,3,5,3,2,3,4,4,2,5,3,4,3,5,3,2,3,3,4,2,3,4,5,2,3,3,3,3,2,2,2,4,2,3,2,4,5,6,4,2,3,3,4,1,7,2,5,4,2,3]},{"n":24,"profundidade":64,"p_ppm":350000,"geometria":2,"candidatos":96,"mestre":20261215,"medidas":[1393841,590475,7999748,331088,1158682,6395961,11178576,12911801,2230696,3704003,3424265,1102082,9475160,8483024,5331281,11091776,3162253,10622586,10618429,3445410,9554500,10490018,177,3409616,10592456,4591918,262584,9532133,1193622,2779144,24737,15991633,287234,218222,7942155,1082123,933898,1230905,13645328,2459272,3705349,106007,4443200,4768898,262752,1071192,5243676,950275,14025286,1180045,6590272,163856,8530012,1577004,2039814,1278372,8426104,721498,299057,8692493,4838154,140038,612996,154642],"corte_por_camada":[0,1,1,2,2,2,2,3,3,3,3,5,5,5,5,4,3,3,2,4,4,4,4,5,5,4,4,3,2,1,1,3,3,5,3,4,4,3,2,4,4,3,3,5,5,5,4,4,4,4,2,5,5,5,5,5,4,6,5,6,5,6,5,6],"fios_do_corte_final":[[63,0],[63,2],[63,3],[63,5],[63,6],[63,9]],"menor":{"indice":6,"entropias":[0,0,0,1,0,0,0,1,1,1,0,1,1,1,0,0,0,1,0,2,0,1,1,2,2,0,0,1,0,0,0,1,0,0,0,0,0,0,0,2,1,1,1,1,1,1,1,0,0,1,0,1,1,1,1,2,2,1,0,0,0,0,0,0],"semente":"230518795946869600186251128200746278384"},"maior":{"indice":27,"entropias":[0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,1,1,0,0,2,2,1,0,2,2,2,0,1,0,0,0,2,1,2,1,1,1,3,2,3],"semente":"8401718829917184525145189687235869605"},"entropias_finais":[1,2,1,1,1,2,0,1,2,1,1,0,2,1,2,1,2,2,1,2,2,1,1,2,1,1,0,3,1,1,1,2,2,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,2,2,2,1,1,2,0,2,1,1,1,1,1,2,1,1,0,2,1,1,1,1,0,0,0,1,2,0,1,0,1,1,0,2,1,1,3,2,1,2,2,1,1,1,1,2]}];
+const CORES = ["#185486", "#ab461f", "#21745a", "#7a4c87", "#745308", "#963849", "#404b54"];
+const fixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+const numero = v => fixo.format(v);
+const porcento = p => numero(100 * p) + "%";
+
+function prepararCanvas(canvas) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (w < 60 || h < 60) return null;
+  const escala = Math.min(3, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * escala);
+  canvas.height = Math.round(h * escala);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.scale(escala, escala);
+  ctx.font = "12px system-ui, sans-serif";
+  return { ctx, w, h };
+}
+
+function grafico(canvas, series, { x0, x1, y0, y1, fmtX = numero, fmtY = numero, cursor }) {
+  const desenho = prepararCanvas(canvas);
+  if (!desenho) return;
+  const { ctx, w, h } = desenho;
+  const X = x => 49 + (x - x0) / (x1 - x0) * (w - 66);
+  const Y = y => h - 26 - (y - y0) / (y1 - y0) * (h - 42);
+  ctx.fillStyle = "#333";
+  for (let i = 0; i <= 4; i++) {
+    const y = y0 + i * (y1 - y0) / 4;
+    const x = x0 + i * (x1 - x0) / 4;
+    ctx.textAlign = "right";
+    ctx.fillText(fmtY(y), X(x0) - 5, Y(y) + 4);
+    ctx.textAlign = "center";
+    ctx.fillText(fmtX(x), X(x), h - 8);
+    ctx.strokeStyle = "#ddd";
+    ctx.beginPath();
+    ctx.moveTo(X(x0), Y(y));
+    ctx.lineTo(X(x1), Y(y));
+    ctx.stroke();
+  }
+  for (const serie of series) {
+    const { cor, pontos } = serie;
+    ctx.strokeStyle = cor;
+    ctx.fillStyle = cor;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash(serie.tracejado ? [5, 4] : []);
+    ctx.beginPath();
+    for (const [i, p] of pontos.entries()) {
+      if (i === 0) ctx.moveTo(X(p.x), Y(p.y));
+      else ctx.lineTo(X(p.x), Y(p.y));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (const p of pontos) {
+      if (p.inf !== undefined) {
+        ctx.beginPath();
+        ctx.moveTo(X(p.x), Y(p.inf));
+        ctx.lineTo(X(p.x), Y(p.sup));
+        ctx.stroke();
+      }
+      if (serie.pontosVisiveis) {
+        ctx.beginPath();
+        ctx.arc(X(p.x), Y(p.y), 2.5, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+  }
+  if (cursor !== undefined) {
+    ctx.strokeStyle = "#222";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(X(cursor), Y(y0));
+    ctx.lineTo(X(cursor), Y(y1));
+    ctx.stroke();
+  }
+  canvas.setAttribute("aria-label", series.map(s => s.nome).join(", ") || "Nenhuma série selecionada");
+}
+
+function mapaMedidas(canvas, cena, camada) {
+  const desenho = prepararCanvas(canvas);
+  if (!desenho) return;
+  const { ctx, w, h } = desenho;
+  const esquerda = 35;
+  const topo = 10;
+  const dx = (w - esquerda - 10) / cena.profundidade;
+  const dy = (h - topo - 26) / cena.n;
+  ctx.fillStyle = "#eee";
+  ctx.fillRect(esquerda, topo, dx * cena.profundidade, dy * cena.n);
+  ctx.fillStyle = "#333";
+  cena.medidas.forEach((mascara, t) => {
+    for (let q = 0; q < cena.n; q++) {
+      if (mascara & (1 << q)) {
+        ctx.fillRect(esquerda + t * dx, topo + q * dy, dx, dy);
+      }
+    }
+  });
+  ctx.fillStyle = "#b12620";
+  for (const [t, q] of cena.fios_do_corte_final) {
+    ctx.fillRect(esquerda + t * dx, topo + q * dy, dx, dy);
+  }
+  ctx.strokeStyle = "#185486";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(esquerda + (camada - 1) * dx, topo, dx, dy * cena.n);
+  ctx.fillStyle = "#333";
+  ctx.textAlign = "right";
+  for (const q of [0, cena.n / 2, cena.n - 1]) ctx.fillText(numero(q), esquerda - 5, topo + (q + 0.7) * dy);
+  ctx.textAlign = "center";
+  for (const t of [1, Math.round(cena.profundidade / 2), cena.profundidade]) {
+    ctx.fillText(numero(t), esquerda + (t - 0.5) * dx, h - 7);
+  }
+  canvas.setAttribute("aria-label", "Mapa das medidas de " + cena.n + " qubits. Camada selecionada " + camada);
+}
+
+const porId = id => document.getElementById(id);
+const texto = (id, valor) => { porId(id).textContent = valor; };
+
+function opcao(seletor, valor, rotulo) {
+  const item = document.createElement("option");
+  item.value = valor;
+  item.textContent = rotulo;
+  seletor.append(item);
+}
+
+const casos = porId("caso");
+const tempo = porId("camada");
+const agenda = porId("calendario");
+const comparador = porId("testemunhas-grafico");
+for (const [i, caso] of testemunhas.entries()) opcao(casos, i, porcento(caso.p_ppm / 1e6));
+casos.value = "1";
+
+function testemunhaAtual() {
+  const cena = testemunhas[Number(casos.value)];
+  const camada = Number(tempo.value);
+  const i = camada - 1;
+  texto("camada-valor", camada + " / " + cena.profundidade);
+  texto("sa", cena.menor.entropias[i]);
+  texto("sb", cena.maior.entropias[i]);
+  texto("cota", cena.corte_por_camada[i]);
+  mapaMedidas(agenda, cena, camada);
+  const tipos = [
+    ["Trajetória A", CORES[0], cena.menor.entropias, false],
+    ["Trajetória B", CORES[1], cena.maior.entropias, false],
+    ["Corte mínimo", "#444", cena.corte_por_camada, true],
+  ];
+  grafico(comparador, tipos.map(([nome, cor, valores, tracejado]) => ({
+    nome, cor, tracejado, pontos: valores.map((y, j) => ({ x: j + 1, y }))
+  })), { x0: 1, x1: cena.profundidade, y0: 0, y1: cena.n / 2, cursor: camada });
+}
+
+casos.addEventListener("change", () => {
+  const cena = testemunhas[Number(casos.value)];
+  tempo.max = cena.profundidade;
+  tempo.value = tempo.max;
+  testemunhaAtual();
+});
+tempo.addEventListener("input", testemunhaAtual);
+porId("camada-final").addEventListener("click", () => {
+  tempo.value = tempo.max;
+  testemunhaAtual();
+});
+
+function linhaTabela(textos) {
+  const linha = document.createElement("tr");
+  for (const valor of textos) {
+    const celula = document.createElement("td");
+    celula.textContent = valor;
+    linha.append(celula);
+  }
+  return linha;
+}
+
+const nomes = {
+  s: "Entropia de meia cadeia (bits)", i3: "Informação mútua tripartida (bits)",
+  deriva_s: "Diferença pareada de entropia, 4N menos 2N (bits)",
+  deriva_i3: "Diferença pareada de I₃, 4N menos 2N (bits)"
+};
+
+function iniciarVarredura() {
+  const dados = resumo.condicoes.filter(c => c.grupo === "principal");
+  if (dados.length === 0) return;
+  porId("varredura").hidden = false;
+  porId("link-varredura").hidden = false;
+  const grupos = Map.groupBy(dados, c => c.n);
+  const selecionado = new Set([32, 64, 128, 256].filter(n => grupos.has(n)));
+  if (!selecionado.size) selecionado.add(dados[0].n);
+  const observavel = porId("observavel");
+  const curva = porId("curvas");
+  const menorX = Math.min(...dados.map(r => r.p_ppm)) / 1e6;
+  const maiorX = Math.max(...dados.map(r => r.p_ppm)) / 1e6;
+  texto("n-trajetorias", numero(dados.reduce((total, item) => total + item.amostras, 0))
+    + (resumo.parcial ? " trajetórias na prévia parcial. " : " trajetórias na varredura principal. ")
+    + "Os intervalos usam " + numero(resumo.replicas) + " réplicas.");
+
+  const formatarLinha = (item, [y, inf, sup]) => linhaTabela([
+    item.n, porcento(item.p_ppm / 1e6), numero(y), numero(inf) + " a " + numero(sup), item.amostras
+  ]);
+  const grandes = resumo.condicoes.filter(c => c.grupo === "grande");
+  if (grandes.length) {
+    porId("exploracao").hidden = false;
+    porId("grande-tabela").replaceChildren(...grandes.map(item => formatarLinha(item, item.s)));
+  }
+
+  function atualizar() {
+    const campo = observavel.value;
+    texto("legenda-varredura", nomes[campo]);
+    const linhas = [];
+    const series = [];
+    for (const [i, [n, itens]] of [...grupos].entries()) {
+      if (!selecionado.has(n)) continue;
+      const pontos = itens.map(item => {
+        const [y, inf, sup] = item[campo];
+        linhas.push(formatarLinha(item, item[campo]));
+        return { x: item.p_ppm / 1e6, y, inf, sup };
+      });
+      series.push({ nome: "N = " + n, cor: CORES[i % CORES.length], pontos, pontosVisiveis: true });
+    }
+    porId("curvas-tabela").replaceChildren(...linhas);
+    const pontos = series.flatMap(s => s.pontos);
+    const y0 = Math.floor(Math.min(0, ...pontos.map(p => p.inf)));
+    const y1 = Math.ceil(Math.max(y0 + 1, ...pontos.map(p => p.sup)));
+    grafico(curva, series, { x0: menorX, x1: Math.max(menorX + .001, maiorX),
+      y0, y1, fmtX: porcento });
+  }
+
+  for (const [i, n] of [...grupos.keys()].entries()) {
+    const rotulo = document.createElement("label");
+    const caixa = document.createElement("input");
+    caixa.type = "checkbox";
+    caixa.checked = selecionado.has(n);
+    rotulo.style.color = CORES[i % CORES.length];
+    rotulo.append(caixa, " N = " + n);
+    caixa.addEventListener("change", () => {
+      if (caixa.checked) selecionado.add(n);
+      else selecionado.delete(n);
+      atualizar();
+    });
+    porId("tamanhos").append(rotulo);
+  }
+  observavel.addEventListener("change", atualizar);
+  new ResizeObserver(atualizar).observe(curva);
+  atualizar();
+}
+
+function iniciarMemoria() {
+  if (resumo.referencia.length === 0) return;
+  porId("memoria").hidden = false;
+  porId("link-memoria").hidden = false;
+  const taxa = porId("taxa-memoria");
+  const curva = porId("memoria-grafico");
+  const porTaxa = Map.groupBy(resumo.referencia, r => r.p_ppm);
+  for (const p of porTaxa.keys()) opcao(taxa, p, porcento(p / 1e6));
+  if (porTaxa.has(160000)) taxa.value = "160000";
+
+  function atualizar() {
+    const condicoes = porTaxa.get(Number(taxa.value));
+    const series = condicoes.map((c, i) => ({
+      nome: "N = " + c.n, cor: CORES[i],
+      pontos: c.sobrevivencia.map((y, j) => ({ x: j / 4, y }))
+    }));
+    porId("memoria-tabela").replaceChildren(...condicoes.map(c => linhaTabela([
+      c.n, porcento(c.sobrevivencia.at(-1)), c.amostras
+    ])));
+    porId("legenda-memoria").replaceChildren(...series.map(s => {
+      const legenda = document.createElement("span");
+      legenda.style.color = s.cor;
+      legenda.textContent = "● " + s.nome;
+      return legenda;
+    }));
+    grafico(curva, series, { x0: 0, x1: 4, y0: 0, y1: 1, fmtY: porcento });
+  }
+  taxa.addEventListener("change", atualizar);
+  new ResizeObserver(atualizar).observe(curva);
+  atualizar();
+}
+
+new ResizeObserver(testemunhaAtual).observe(agenda);
+testemunhaAtual();
+iniciarVarredura();
+iniciarMemoria();
+</script>
+</body>
+</html>
