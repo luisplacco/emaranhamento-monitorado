@@ -142,3 +142,11 @@ verticais com marcas nas extremidades, como nos exemplos de Plot.
 
 - [Manual do Quirk](https://github.com/Strilanc/Quirk/wiki/How-to-use-Quirk)
 - [Marcas de intervalo no Observable Plot](https://observablehq.github.io/plot/marks/rule)
+
+## 11 · Reprodução em Linux
+
+O GitHub Actions roda a suíte em Linux com Python 3.14 e monta
+o HTML com Node.js 24. A rotina regenera os calendários e os
+cortes e compara o JSON produzido com o arquivo publicado.
+Quando o resumo da varredura estiver no repositório, ela também
+refaz a análise dos CSVs e compara o resultado byte a byte.
