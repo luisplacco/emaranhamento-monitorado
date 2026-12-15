@@ -14,6 +14,7 @@
   <p>Portas entre vizinhos espalham a informação quântica. Medidas locais disputam esse efeito.</p>
   <nav aria-label="Seções">
     <a href="#testemunha">Comparar circuitos</a>
+    <a id="link-edicao" href="#edicao" hidden>Retirar uma medida</a>
     <a id="link-varredura" href="#varredura" hidden>Varredura</a>
     <a id="link-memoria" href="#memoria" hidden>Referência</a>
     <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/metodo.md">Método</a>
@@ -50,7 +51,23 @@
     </figure>
   </div>
   <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/corte.md">Demonstração da cota e sementes</a></p>
-  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/intervencao.md">O efeito de retirar uma medida intermediária</a></p>
+</section>
+
+<section id="edicao" aria-labelledby="titulo-edicao" hidden>
+  <h2 id="titulo-edicao">O que muda ao retirar uma medida?</h2>
+  <p>O calendário de 16% e as portas ficam fixos. Escolha qual medida retirar e qual sequência de portas comparar.</p>
+  <div class="controles">
+    <label>Medida retirada <select id="escolher-medida"></select></label>
+    <label>Sequência de portas <select id="escolher-portas"></select></label>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Na última camada</th><th scope="col">Original</th><th scope="col">Após retirar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Entropia de meia cadeia</th><td id="edicao-s0"></td><td id="edicao-s1"></td></tr>
+      <tr><th scope="row">Cota geométrica</th><td id="edicao-c0"></td><td id="edicao-c1"></td></tr>
+    </tbody>
+  </table>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/intervencao.md">Contagens e demonstração da cota de um bit</a></p>
 </section>
 
 <section id="varredura" aria-labelledby="titulo-varredura" hidden>

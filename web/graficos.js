@@ -37,6 +37,13 @@ function grafico(canvas, series, { x0, x1, y0, y1, fmtX = numero, fmtY = numero,
     ctx.lineTo(X(x1), Y(y));
     ctx.stroke();
   }
+  if (y0 < 0 && y1 > 0) {
+    ctx.strokeStyle = "#929292";
+    ctx.beginPath();
+    ctx.moveTo(X(x0), Y(0));
+    ctx.lineTo(X(x1), Y(0));
+    ctx.stroke();
+  }
   for (const serie of series) {
     const { cor, pontos } = serie;
     ctx.strokeStyle = cor;
@@ -55,6 +62,10 @@ function grafico(canvas, series, { x0, x1, y0, y1, fmtX = numero, fmtY = numero,
         ctx.beginPath();
         ctx.moveTo(X(p.x), Y(p.inf));
         ctx.lineTo(X(p.x), Y(p.sup));
+        for (const y of [p.inf, p.sup]) {
+          ctx.moveTo(X(p.x) - 2, Y(y));
+          ctx.lineTo(X(p.x) + 2, Y(y));
+        }
         ctx.stroke();
       }
       if (serie.pontosVisiveis) {

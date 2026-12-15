@@ -130,3 +130,15 @@ Regerei o JSON das testemunhas e conferi que ele permaneceu
 idêntico byte a byte. Também demonstrei a cota de um bit por
 interseção dos subespaços estabilizadores. Em cada par comparei a
 entropia com seu corte e com o limite da alteração de uma medida.
+
+## 10 · Navegação pelas intervenções
+
+Incluí os dados de retirada de medidas no HTML. A página abre em
+um exemplo de redução de 4 para 3 bits. Os dois seletores permitem
+inspecionar as 248 medidas elegíveis e as 16 sequências de portas.
+Adotei a disposição de qubits em linhas e tempo na horizontal
+usada pelo Quirk. Para os intervalos da varredura, usei segmentos
+verticais com marcas nas extremidades, como nos exemplos de Plot.
+
+- [Manual do Quirk](https://github.com/Strilanc/Quirk/wiki/How-to-use-Quirk)
+- [Marcas de intervalo no Observable Plot](https://observablehq.github.io/plot/marks/rule)

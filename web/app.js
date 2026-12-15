@@ -46,6 +46,36 @@ porId("camada-final").addEventListener("click", () => {
   testemunhaAtual();
 });
 
+function iniciarEdicao() {
+  if (!edicao) return;
+  const medidas = porId("escolher-medida");
+  const portas = porId("escolher-portas");
+  for (const [i, item] of edicao.intervencoes.entries()) {
+    opcao(medidas, i, "Camada " + item.camada + ", qubit " + item.qubit);
+  }
+  for (const [i] of edicao.sementes_portas.entries()) opcao(portas, i, "Sequência " + (i + 1));
+  const primeiro = edicao.intervencoes.findIndex(item => item.deltas_s.includes(-1));
+  if (primeiro >= 0) {
+    medidas.value = String(primeiro);
+    portas.value = String(edicao.intervencoes[primeiro].deltas_s.indexOf(-1));
+  }
+
+  function atualizar() {
+    const ensaio = edicao.intervencoes[Number(medidas.value)];
+    const i = Number(portas.value);
+    const original = edicao.s_original[i];
+    texto("edicao-s0", original);
+    texto("edicao-s1", original + ensaio.deltas_s[i]);
+    texto("edicao-c0", edicao.cota_original);
+    texto("edicao-c1", ensaio.cota);
+  }
+  porId("edicao").hidden = false;
+  porId("link-edicao").hidden = false;
+  medidas.addEventListener("change", atualizar);
+  portas.addEventListener("change", atualizar);
+  atualizar();
+}
+
 function linhaTabela(textos) {
   const linha = document.createElement("tr");
   for (const valor of textos) {
@@ -162,5 +192,6 @@ function iniciarMemoria() {
 
 new ResizeObserver(testemunhaAtual).observe(agenda);
 testemunhaAtual();
+iniciarEdicao();
 iniciarVarredura();
 iniciarMemoria();
