@@ -15,6 +15,7 @@ O corte geométrico fornece a mesma cota de 8 bits para os dois casos.
 
 - [Método e bibliografia](docs/metodo.md)
 - [Demonstração da cota e reconstrução das trajetórias](docs/corte.md)
+- [O efeito de retirar uma medida](docs/intervencao.md)
 - [Diário com as decisões e validações de cada etapa](docs/diario.md)
 
 Com Node.js 22 ou superior, `node web/build.mjs` monta

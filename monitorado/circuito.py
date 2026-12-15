@@ -42,20 +42,28 @@ class Circuito:
         """Aplica uma camada e devolve a máscara dos locais medidos."""
         if not 0 <= p_ppm <= 1_000_000:
             raise ValueError("A taxa em ppm deve estar entre 0 e 1.000.000.")
-        for a, b in self.pares[self.rodada & 1]:
-            self.tabela.porta(a, b, self.portas.randrange(720))
-        self.rodada += 1
         mascara = 0
         if p_ppm:
             p = p_ppm / 1_000_000
             random = self.medidas.random
-            medir = self.tabela.medir
             for q in range(self.n):
                 if random() < p:
                     mascara |= 1 << q
-                    self.total_medidas += 1
-                    self.total_aleatorias += medir(q)
+        self.passo_prescrito(mascara)
         return mascara
+
+    def passo_prescrito(self, mascara: int) -> None:
+        """Aplica as portas sorteadas e mede os qubits marcados, em ordem."""
+        if not 0 <= mascara < (1 << self.n):
+            raise ValueError("A máscara de medidas contém um qubit fora do anel.")
+        for a, b in self.pares[self.rodada & 1]:
+            self.tabela.porta(a, b, self.portas.randrange(720))
+        self.rodada += 1
+        self.total_medidas += mascara.bit_count()
+        while mascara:
+            bit = mascara & -mascara
+            self.total_aleatorias += self.tabela.medir(bit.bit_length() - 1)
+            mascara ^= bit
 
     def metricas(self) -> Metricas:
         if self.referencia:

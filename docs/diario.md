@@ -115,3 +115,18 @@ mudam em outra direção. A distribuição do ensaio é condicional
 a um calendário. Para relatar casos concretos, preservo os pares
 com os deltas extremos e desempato pela ordem de camada, qubit
 e índice da semente.
+
+## 09 · Efeito de uma medida intermediária
+
+Os 3.968 pares deram 196 reduções de um bit, 3.538 empates e
+234 aumentos de um bit depois de retirar uma medida. A geometria
+continuou com cota de 8 bits em 246 remoções e subiu para 9
+nas duas restantes. Uma trajetória caiu de 4 para 3 bits
+após retirar a medida do qubit 3 na primeira camada.
+
+A nova entrada de máscaras executa portas e medidas no mesmo
+motor. Um teste reproduz coluna por coluna uma trajetória sorteada.
+Regerei o JSON das testemunhas e conferi que ele permaneceu
+idêntico byte a byte. Também demonstrei a cota de um bit por
+interseção dos subespaços estabilizadores. Em cada par comparei a
+entropia com seu corte e com o limite da alteração de uma medida.
