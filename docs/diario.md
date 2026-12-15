@@ -25,3 +25,18 @@ O teste compreende 32 trajetórias, em 12 camadas, com três taxas de
 medição. As duas representações concordaram. Foi possível então
 usar a tabela sem fases para medir tanto a entropia de meia cadeia
 quanto I₃, que envolve quatro quartos do anel.
+
+## 03 · Plano e retomada
+
+Fixei as taxas e tamanhos no plano antes de consultar a varredura.
+A etapa principal cobre 11 taxas e sete tamanhos entre 16 e 256.
+Os controles usam p=0 e p=1. Uma etapa exploratória de apenas oito
+trajetórias por taxa chega a 512 qubits.
+
+Anoto as entropias depois de 2N e 4N camadas, dentro da mesma
+trajetória, para avaliar o efeito do tempo de evolução. Os fluxos
+aleatórios de porta e de medida são separados. O identificador
+de cada trajetória inclui a semente, o tamanho, a taxa e o índice.
+O SQLite conserva as chaves concluídas, inclusive após interrupção.
+Testei que repetir uma chave reproduz a trajetória e que o banco
+registra uma única linha quando recebe a mesma chave duas vezes.
