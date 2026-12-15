@@ -1,0 +1,26 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 16px; color: #222; background: white; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1020px; margin: auto }
+h1 { margin: 0; font-size: 1.75rem }
+h2 { margin: 0; font-size: 1.15rem }
+p { margin: .5em 0 }
+nav, .controles, #tamanhos, #legenda-memoria { display: flex; flex-wrap: wrap; gap: 6px 14px }
+section, footer { border-top: 1px solid #bbb; margin-top: 16px; padding-top: 12px }
+.controles { margin: 8px 0; align-items: center }
+.controles label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px }
+button, input, select { font: inherit }
+select { max-width: 100% }
+button, summary { cursor: pointer }
+.comparacao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+figure { margin: 8px 0 }
+figcaption { font-weight: bold }
+canvas { display: block; width: 100%; height: 235px }
+#calendario { height: 260px }
+.unidades { font-size: .9rem }
+table { width: 100%; border-collapse: collapse; font-size: .9rem }
+th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left }
+td { text-align: right; font-variant-numeric: tabular-nums }
+.cor-a { color: #185486 }
+.cor-b { color: #ab461f }
+@media (max-width: 720px) { .comparacao { grid-template-columns: 1fr } }

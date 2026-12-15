@@ -69,3 +69,18 @@ iguais sob trajetórias distintas e recupera intervalo de largura
 zero. O diagnóstico de cruzamento conserva raízes múltiplas,
 ausência de raiz e platôs em vez de escolher a interseção mais
 conveniente.
+
+## 06 · Instrumento de leitura
+
+Montei a página em HTML, CSS e JavaScript, com gráficos em Canvas
+e tabelas para ler os números. O controle de camada move a seleção
+no calendário e nas curvas ao mesmo tempo. O vermelho representa
+os fios do corte final, mesmo quando outra camada está selecionada.
+A tabela usa a cota da camada selecionada.
+
+O empacotador inclui os dados no próprio HTML. Testei a
+inicialização com as testemunhas sozinhas e com uma prévia da
+varredura e da referência. Conferi a mudança de camada, a volta
+para a última camada, a troca do observável e as tabelas.
+A primeira publicação inclui as testemunhas completas. Os dados
+da varredura entram após o fim da execução e a auditoria dos CSVs.

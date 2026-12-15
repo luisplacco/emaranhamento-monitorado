@@ -5,9 +5,29 @@ emaranhamento e medidas que podem desfazê-lo. O simulador acompanha estados
 estabilizadores, uma representação que permite estudar cadeias grandes sem
 guardar todas as amplitudes do estado.
 
-A primeira etapa enumera as 720 ações simpléticas das portas Clifford de
-dois qubits. O motor mede a entropia de um subsistema e aplica projeções em Z.
+## Laboratório
+
+[Abra o laboratório no navegador](https://luisplacco.github.io/emaranhamento-monitorado/).
+A página mostra o calendário de medidas, a posição dos fios do corte mínimo
+e a entropia de duas trajetórias que compartilham o calendário inteiro.
+Em 24 qubits e 64 camadas, trocar só as portas dá 1 ou 7 bits de entropia final.
+O corte geométrico fornece a mesma cota de 8 bits para os dois casos.
+
+- [Método e bibliografia](docs/metodo.md)
+- [Demonstração da cota e reconstrução das trajetórias](docs/corte.md)
+- [Diário com as decisões e validações de cada etapa](docs/diario.md)
+
+Com Node.js 22 ou superior, `node web/build.mjs` monta
+`dist/emaranhamento.html`, que também abre sem conexão. No Windows, o
+atalho `ABRIR LABORATORIO.bat` monta e abre o arquivo.
+
+## Testes
+
+Use Python 3.12 ou mais recente. A dependência abaixo serve ao oráculo de
+amplitudes complexas e à análise estatística. O simulador só usa a biblioteca
+padrão.
 
 ```powershell
+python -m pip install -r requirements-verificacao.txt
 python -m unittest discover -s tests -v
 ```

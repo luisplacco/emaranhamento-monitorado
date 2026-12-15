@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Um laboratório sobre emaranhamento e medidas em circuitos Clifford.">
+<title>Emaranhamento monitorado</title>
+<style>/* ESTILO */</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Emaranhamento monitorado</h1>
+  <p>Portas entre vizinhos espalham a informação quântica. Medidas locais disputam esse efeito.</p>
+  <nav aria-label="Seções">
+    <a href="#testemunha">Comparar circuitos</a>
+    <a id="link-varredura" href="#varredura" hidden>Varredura</a>
+    <a id="link-memoria" href="#memoria" hidden>Referência</a>
+    <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/metodo.md">Método</a>
+  </nav>
+</header>
+
+<section id="testemunha" aria-labelledby="comparar">
+  <h2 id="comparar">Mesmas medidas, duas trajetórias</h2>
+  <p>Os dois circuitos medem os mesmos qubits nas mesmas camadas. Só as portas são diferentes.</p>
+  <div class="controles">
+    <label>Probabilidade de medição <select id="caso"></select></label>
+    <label>Camada <input id="camada" type="range" min="1" max="64" value="64">
+      <output id="camada-valor" for="camada"></output>
+    </label>
+    <button id="camada-final" type="button">Ir para a última camada</button>
+  </div>
+  <div class="comparacao">
+    <figure>
+      <figcaption>Calendário de medidas no anel</figcaption>
+      <canvas id="calendario" role="img"></canvas>
+      <p class="unidades">As colunas são camadas. As linhas são qubits. Escuro indica medida em Z e vermelho marca os fios do corte mínimo final.</p>
+    </figure>
+    <figure>
+      <figcaption>Entropia de meia cadeia (bits)</figcaption>
+      <canvas id="testemunhas-grafico" role="img"></canvas>
+      <table>
+        <thead><tr><th scope="col">Na camada selecionada</th><th scope="col">Bits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="cor-a">●</span> Trajetória A</th><td id="sa"></td></tr>
+          <tr><th scope="row"><span class="cor-b">●</span> Trajetória B</th><td id="sb"></td></tr>
+          <tr><th scope="row">Cota do corte mínimo</th><td id="cota"></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/corte.md">Demonstração da cota e sementes</a></p>
+</section>
+
+<section id="varredura" aria-labelledby="titulo-varredura" hidden>
+  <h2 id="titulo-varredura">Portas e medidas em disputa</h2>
+  <p id="n-trajetorias"></p>
+  <div class="controles">
+    <label>Observável <select id="observavel">
+      <option value="s">Entropia de meia cadeia em 4N</option>
+      <option value="i3" selected>I₃ em 4N</option>
+      <option value="deriva_s">Mudança da entropia entre 2N e 4N</option>
+      <option value="deriva_i3">Mudança de I₃ entre 2N e 4N</option>
+    </select></label>
+    <div id="tamanhos" role="group" aria-label="Tamanhos do anel"></div>
+  </div>
+  <figure>
+    <figcaption id="legenda-varredura">Informação mútua tripartida (bits)</figcaption>
+    <canvas id="curvas" role="img"></canvas>
+    <p class="unidades">Probabilidade de medição por qubit e por camada (%). As barras são intervalos de bootstrap de 95%.</p>
+  </figure>
+  <details>
+    <summary>Tabela das médias e intervalos</summary>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Medição</th><th scope="col">Média</th><th scope="col">Intervalo</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="curvas-tabela"></tbody>
+    </table>
+  </details>
+  <details id="exploracao" hidden>
+    <summary>Exploração em 512 qubits</summary>
+    <p>Oito trajetórias por taxa. A tabela mostra a entropia de meia cadeia em 4N (bits).</p>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Medição</th><th scope="col">Média</th><th scope="col">Intervalo</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="grande-tabela"></tbody>
+    </table>
+  </details>
+</section>
+
+<section id="memoria" aria-labelledby="titulo-memoria" hidden>
+  <h2 id="titulo-memoria">Quanto tempo a referência permanece emaranhada?</h2>
+  <div class="controles"><label>Probabilidade de medição <select id="taxa-memoria"></select></label></div>
+  <div id="legenda-memoria"></div>
+  <figure>
+    <figcaption>Fração das trajetórias ainda emaranhadas com a referência (%)</figcaption>
+    <canvas id="memoria-grafico" role="img"></canvas>
+    <p class="unidades">Camadas monitoradas divididas pelo tamanho do anel. A última observação ocorre em 4N.</p>
+  </figure>
+  <details>
+    <summary>Fração ainda emaranhada até 4N</summary>
+    <table>
+      <thead><tr><th scope="col">Qubits</th><th scope="col">Emaranhada em 4N</th><th scope="col">Trajetórias</th></tr></thead>
+      <tbody id="memoria-tabela"></tbody>
+    </table>
+  </details>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/referencia.md">Preparo da referência e censura</a></p>
+</section>
+<footer>
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado/tree/main/dados">Dados</a> ·
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/diario.md">Diário do experimento</a> ·
+  <a href="https://github.com/luisplacco/emaranhamento-monitorado">Código-fonte</a>
+</footer>
+</main>
+<script>/* APP */</script>
+</body>
+</html>
