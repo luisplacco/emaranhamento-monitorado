@@ -98,3 +98,20 @@ vez em cada condição. Confirmei o caso de fronteira usando uma
 purificação na última camada e uma trajetória censurada nessa
 mesma camada. Ambas contribuem com 4N para o tempo restrito,
 mas só a censurada permanece emaranhada no último instante.
+
+## 08 · Plano para retirar uma medida
+
+Escolhi antes da execução o calendário de 24 qubits e p=16% já
+publicado, com 64 camadas. Para cada uma de 16 sementes novas de
+portas vou repetir o circuito completo e retirar, uma por vez,
+cada medida das primeiras 63 camadas. A última camada fica fixa
+para que a intervenção tenha a mesma leitura terminal.
+
+Para cada par vou registrar S(AB) sem aquela medida menos S(AB)
+com o calendário original. A capacidade do corte mínimo é uma
+segunda leitura. Restaurar um fio de dimensão dois só pode elevar
+ou manter a cota, mesmo quando entropias de circuitos específicos
+mudam em outra direção. A distribuição do ensaio é condicional
+a um calendário. Para relatar casos concretos, preservo os pares
+com os deltas extremos e desempato pela ordem de camada, qubit
+e índice da semente.
