@@ -175,3 +175,20 @@ fração observada a cada N/4 camadas.
 Renderizei uma prévia antes da coleta completa para conferir
 eixos, unidades, zero e legenda. O PDF final usa apenas o resumo
 da coleta completa.
+
+## 14 · Plano de diagnóstico por colapso
+
+Os primeiros cruzamentos de I₃, até 128 qubits, indicaram uma
+vizinhança de 16%. Antes de consultar a varredura de 256 qubits,
+fixei um diagnóstico exploratório de escala finita. Um polinômio
+cúbico aproxima a curva comum em função de
+(p−p★)(N/128)^(1/ν). Uma grade cobre p★ de 14,4% a 17,4% em
+passos de 0,025 ponto percentual, e ν de 0,70 a 2,20 em passos
+de 0,025. A janela de taxas de entrada é de 14% a 18%.
+
+Vou comparar 2N com 4N camadas, abrir a janela para 12% a 20%,
+excluir o menor anel de 32 qubits e testar uma correção aditiva
+proporcional a 128/N. Um ajuste adicional retém as medidas de
+256 qubits para uma conferência fora da amostra. O escore é
+descritivo. A estabilidade dos parâmetros e dos resíduos é
+parte do resultado.
