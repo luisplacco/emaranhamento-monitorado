@@ -192,3 +192,13 @@ proporcional a 128/N. Um ajuste adicional retém as medidas de
 256 qubits para uma conferência fora da amostra. O escore é
 descritivo. A estabilidade dos parâmetros e dos resíduos é
 parte do resultado.
+
+## 15 · Ajuste e validação sintética
+
+Implementei mínimos quadrados ponderados para cada par da grade.
+O erro padrão leva um piso de 0,25 bits² na variância estimada.
+Com isso, as condições de variância amostral zero têm peso finito.
+Usei um polinômio sintético com p★=15,95% e ν=1,30 para conferir
+o algoritmo. O teste recuperou os dois parâmetros e o resíduo
+numérico ficou abaixo de 10⁻¹⁰. A análise real separa os pontos
+de N=256 reservados para o teste de previsão.

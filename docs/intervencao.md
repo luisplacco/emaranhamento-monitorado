@@ -30,7 +30,8 @@ corte do grafo pode ficar mais barato.
 ## A diferença cabe em um bit
 
 Represente duas trajetórias estabilizadoras puras por seus subespaços
-binários sem fases, L e M, ambos de dimensão N. Logo depois da edição,
+binários sem fases, L e M, ambos de dimensão N. Cada projeção usa
+um desfecho físico possível na respectiva trajetória. Logo depois da edição,
 elas têm N−1 geradores independentes em comum ou coincidem. Isso
 ocorre porque medir um Pauli P conserva a parte do subespaço que
 comuta com P e pode substituir um gerador por P.
