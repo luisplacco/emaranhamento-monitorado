@@ -364,3 +364,16 @@ Num plano curto, retomei quatro trajetórias de uma coleta
 de oito e obtive um CSV idêntico ao da execução em
 Python. Ao reexportar a coleta de 16N, o CSV publicado
 continuou idêntico byte a byte.
+
+## 27 · Conferências do motor e do cruzamento
+
+Reexecutei uma trajetória de 1.024 qubits e taxa de 16% até
+32.768 camadas com a varredura integral das colunas. Os doze
+valores em 8N, 16N e 32N coincidiram com os do motor agrupado.
+
+O analisador compara as leituras antigas dos mesmos marcos,
+e um teste confirma que uma divergência no contador de
+medições aleatórias interrompe a conferência. Rodei outra
+vez a análise de 16N e reproduzi o JSON publicado. A
+figura de 32N usa os mesmos intervalos de bootstrap e a
+mesma faixa de referência em torno de 16%.

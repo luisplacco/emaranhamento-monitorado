@@ -7,26 +7,27 @@ from pathlib import Path
 
 import numpy as np
 
-from experimentos.varrer_16n import CAMPOS, COLUNAS, MARCOS, PLANO, chaves_do_plano, ler_plano
+from experimentos.varrer_16n import CAMPOS, MARCOS, PLANO, chaves_do_plano, colunas_das_leituras, ler_plano
 from monitorado.circuito import semente_de
 
 
-def ler_csv(caminho, plano):
+def ler_csv(caminho, plano, marcos=MARCOS):
     esperadas = set(chaves_do_plano(plano))
+    colunas = colunas_das_leituras(marcos)
     dados = {}
     with caminho.open(encoding="utf8", newline="") as f:
         tab = DictReader(f)
-        if tuple(tab.fieldnames or ()) != COLUNAS:
-            raise ValueError("Cabeçalho incompatível com o ensaio de 16N.")
+        if tuple(tab.fieldnames or ()) != colunas:
+            raise ValueError(f"Cabeçalho incompatível com os marcos {marcos}.")
         for r in tab:
-            chave = tuple(int(r[c]) for c in COLUNAS[:3])
+            chave = tuple(int(r[c]) for c in colunas[:3])
             if chave not in esperadas or chave in dados:
                 raise ValueError(f"Chave inesperada ou repetida: {chave}")
             n, _, _ = chave
-            leituras = [[int(r[f"{c}_{m}n"]) for c in CAMPOS] for m in MARCOS]
+            leituras = [[int(r[f"{c}_{m}n"]) for c in CAMPOS] for m in marcos]
             med_ant = ale_ant = 0
             anterior = 0
-            for marco, (s, i3, med, ale) in zip(MARCOS, leituras, strict=True):
+            for marco, (s, i3, med, ale) in zip(marcos, leituras, strict=True):
                 if (not 0 <= s <= n // 2 or abs(i3) > n
                         or not 0 <= ale - ale_ant <= med - med_ant <= (marco - anterior) * n * n):
                     raise ValueError(f"Observação fora dos limites: {chave}, {marco}N")
@@ -106,8 +107,8 @@ def resumo_ponto(valores, estimativa, amostras):
     }
 
 
-def analisar(dados, plano):
-    tempos = [str(m) + "n" for m in MARCOS]
+def analisar(dados, plano, marcos=MARCOS):
+    tempos = [str(m) + "n" for m in marcos]
     taxas = sorted(plano["taxas_ppm"])
     tamanhos = sorted(plano["tamanhos"])
     replicas, m = plano["replicas"], plano["repeticoes"]

@@ -3,9 +3,19 @@ import unittest
 import numpy as np
 
 from experimentos.analisar_16n import analisar, cruzamentos, raiz_unica
+from experimentos.analisar_32n import conferir_prefixos
 
 
 class Inferencia16N(unittest.TestCase):
+    def test_conferencia_dos_prefixos_compara_os_mesmos_marcos(self):
+        chave = 512, 160_000, 0
+        anterior = {chave: [[1, -1, 3, 2], [2, -2, 8, 4], [3, -3, 14, 7]]}
+        extensa = {chave: [[2, -2, 8, 4], [3, -3, 14, 7], [4, -4, 20, 8]]}
+        self.assertEqual(conferir_prefixos(extensa, anterior), {"trajetorias": 1, "8n": 1, "16n": 1})
+        extensa[chave][1][3] += 1
+        with self.assertRaisesRegex(ValueError, "incompatível"):
+            conferir_prefixos(extensa, anterior)
+
     def test_cruzamento_direcional_interpolado_e_igualdade_na_borda(self):
         taxas = [150_000, 155_000, 160_000, 165_000, 170_000]
         d = cruzamentos(taxas, [2.0, 1.0, -2.0, -1.0, 0.0])
