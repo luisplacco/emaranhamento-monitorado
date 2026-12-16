@@ -159,7 +159,9 @@ function iniciarVarredura() {
 }
 
 function iniciarCruzamentoLongo() {
-  const ensaios = [{ limite: 16, resumo: longa }, { limite: 32, resumo: longa32 }]
+  const ensaios = [
+    { limite: 16, resumo: longa }, { limite: 32, resumo: longa32 }, { limite: 64, resumo: longa64 },
+  ]
     .filter(e => e.resumo?.pares.length);
   if (!ensaios.length) return;
   const ensaio = porId("ensaio-cruzamento");

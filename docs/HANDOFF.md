@@ -94,7 +94,28 @@ O analisador compara as leituras compartilhadas de 8N e
 dois ensaios, e o seletor de profundidade máxima controla o
 gráfico e a tabela. O PDF usa o mesmo resumo da página.
 
+## Continuação até 64N
+
+Recompile a biblioteca para o motor de 2.048 qubits. O
+plano guarda uma contagem por taxa. O banco da coleta
+fica em `work/ensaio-64n.sqlite`. O próprio coletor usa
+esse banco ao retomar com o mesmo comando.
+
+```powershell
+& .\.venv\Scripts\python.exe -m monitorado.nativo
+& .\.venv\Scripts\python.exe -m experimentos.varrer_64n --processos 2 --csv dados/trajetorias-64n.csv
+& .\.venv\Scripts\python.exe -m experimentos.analisar_64n
+& .\.venv\Scripts\python.exe -m experimentos.figura_64n
+node web/build.mjs
+```
+
+`--estado` mostra as contagens de trajetórias completas.
+`--somente-exportar` usa o SQLite para regenerar o CSV.
+A análise valida as observações de 16N e 32N que têm a
+mesma chave em `dados/trajetorias-32n.csv`.
+
 - [Diário das etapas](diario.md)
 - [Protocolo de 16N](ensaio-16n.md)
 - [Protocolo de 32N](ensaio-32n.md)
+- [Protocolo de 64N](ensaio-64n.md)
 - [Formato dos dados](../dados/README.md)

@@ -482,3 +482,11 @@ Reexecutei a análise de 32N depois da alteração e
 reproduzi o JSON publicado. A nova figura mantém as
 três profundidades no mesmo gráfico e mostra os
 intervalos amostrais junto a cada diferença de I₃.
+
+## 35 · Três ensaios no mesmo laboratório
+
+O seletor do laboratório passou a carregar 16N, 32N e 64N.
+Cada ensaio liga ao próprio relatório e mostra os marcos
+correspondentes. Testei a navegação com o arquivo publicado
+e com uma série sintética de 64N. Registrei no guia os
+comandos de compilação, coleta, retomada e análise.
