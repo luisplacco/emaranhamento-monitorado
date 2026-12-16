@@ -158,6 +158,49 @@ function iniciarVarredura() {
   atualizar();
 }
 
+function iniciarCruzamentoLongo() {
+  if (!longa || !longa.pares.length) return;
+  const seletor = porId("par-cruzamento");
+  const curva = porId("cruzamento-grafico");
+  const marcos = ["4n", "8n", "16n"];
+  porId("legenda-cruzamento-tempos").replaceChildren(...marcos.map((tempo, i) => {
+    const item = document.createElement("span");
+    item.style.color = CORES[i];
+    item.textContent = "● " + tempo.toUpperCase();
+    return item;
+  }));
+  for (const [i, par] of longa.pares.entries()) opcao(seletor, i, par.tamanhos.join(" e "));
+  seletor.value = String(longa.pares.length - 1);
+
+  function atualizar() {
+    const par = longa.pares[Number(seletor.value)];
+    const [a, b] = par.tamanhos;
+    texto("legenda-cruzamento", "I₃(" + a + ") menos I₃(" + b + ") (bits)");
+    const linhas = marcos.map(tempo => {
+      const valores = par.tempos[tempo];
+      const raiz = valores.raiz_central_unica_ppm;
+      return linhaTabela([tempo.toUpperCase(), raiz === null ? "Ambíguo ou ausente" : porcento(raiz / 1e6),
+        porcento(valores.frac_raiz_unica)]);
+    });
+    porId("cruzamento-tabela").replaceChildren(...linhas);
+    const series = marcos.map((tempo, i) => ({
+      nome: tempo.toUpperCase(), cor: CORES[i], pontosVisiveis: true, tracejado: i === 1,
+      pontos: par.tempos[tempo].diferencas_i3.map(d => ({
+        x: d.p_ppm / 1e6, y: d.media, inf: d.ic95[0], sup: d.ic95[1]
+      }))
+    }));
+    const pontos = series.flatMap(s => s.pontos);
+    grafico(curva, series, { x0: Math.min(...pontos.map(p => p.x)), x1: Math.max(...pontos.map(p => p.x)),
+      y0: Math.min(-0.1, ...pontos.map(p => p.inf)), y1: Math.max(0.1, ...pontos.map(p => p.sup)),
+      fmtX: porcento });
+  }
+  porId("link-cruzamento-longo").hidden = false;
+  porId("cruzamento-longo").hidden = false;
+  seletor.addEventListener("change", atualizar);
+  new ResizeObserver(atualizar).observe(curva);
+  atualizar();
+}
+
 function iniciarMemoria() {
   if (resumo.referencia.length === 0) return;
   porId("memoria").hidden = false;
@@ -194,4 +237,5 @@ new ResizeObserver(testemunhaAtual).observe(agenda);
 testemunhaAtual();
 iniciarEdicao();
 iniciarVarredura();
+iniciarCruzamentoLongo();
 iniciarMemoria();

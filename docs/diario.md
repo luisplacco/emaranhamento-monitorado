@@ -279,3 +279,17 @@ na grade, platô e raiz adicional.
 O PDF põe a diferença de I₃ em função de p para os dois pares
 de tamanho e os três tempos. As barras de 95% reamostram as
 trajetórias de cada condição. A faixa cinza marca 15,5% a 16,5%.
+
+## 21 · Comparação interativa e teste de retomada
+
+A página oferece os dois pares de tamanho e mostra as três
+curvas com a mesma escala de diferença em cada painel. A
+tabela identifica a raiz e a fração de réplicas em que ela é
+única. Testei a página com dados sintéticos e também com o
+arquivo anterior, que ainda não tem a seção de 16N.
+
+Num banco curto, gravei quatro trajetórias com o motor compilado
+e reabri o plano para acrescentar outras quatro. O CSV resultante
+foi idêntico ao do Python em uma execução única. A primeira
+conferência da coleta em andamento também reproduziu 112
+prefixos históricos de 4N.

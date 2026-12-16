@@ -16,6 +16,7 @@
     <a href="#testemunha">Comparar circuitos</a>
     <a id="link-edicao" href="#edicao" hidden>Retirar uma medida</a>
     <a id="link-varredura" href="#varredura" hidden>Varredura</a>
+    <a id="link-cruzamento-longo" href="#cruzamento-longo" hidden>Cruzamento até 16N</a>
     <a id="link-memoria" href="#memoria" hidden>Referência</a>
     <a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/metodo.md">Método</a>
   </nav>
@@ -102,6 +103,24 @@
       <tbody id="grande-tabela"></tbody>
     </table>
   </details>
+</section>
+
+<section id="cruzamento-longo" aria-labelledby="titulo-cruzamento-longo" hidden>
+  <h2 id="titulo-cruzamento-longo">O cruzamento até 16N</h2>
+  <div class="controles">
+    <label>Qubits comparados <select id="par-cruzamento"></select></label>
+  </div>
+  <figure>
+    <figcaption id="legenda-cruzamento">Diferença de I₃ (bits)</figcaption>
+    <div id="legenda-cruzamento-tempos"></div>
+    <canvas id="cruzamento-grafico" role="img"></canvas>
+    <p class="unidades">Probabilidade de medição (%). Barras de bootstrap de 95%.</p>
+  </figure>
+  <table>
+    <thead><tr><th scope="col">Camadas</th><th scope="col">Cruzamento</th><th scope="col">Réplicas com raiz única</th></tr></thead>
+    <tbody id="cruzamento-tabela"></tbody>
+  </table>
+  <p><a href="https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/ensaio-16n.md">Protocolo e resultados até 16N</a></p>
 </section>
 
 <section id="memoria" aria-labelledby="titulo-memoria" hidden>

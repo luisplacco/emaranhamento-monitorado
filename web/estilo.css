@@ -5,7 +5,7 @@ main { max-width: 1020px; margin: auto }
 h1 { margin: 0; font-size: 1.75rem }
 h2 { margin: 0; font-size: 1.15rem }
 p { margin: .5em 0 }
-nav, .controles, #tamanhos, #legenda-memoria { display: flex; flex-wrap: wrap; gap: 6px 14px }
+nav, .controles, #tamanhos, #legenda-memoria, #legenda-cruzamento-tempos { display: flex; flex-wrap: wrap; gap: 6px 14px }
 section, footer { border-top: 1px solid #bbb; margin-top: 16px; padding-top: 12px }
 .controles { margin: 8px 0; align-items: center }
 .controles label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px }

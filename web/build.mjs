@@ -8,9 +8,12 @@ const resumo = existsSync(new URL(analise, raiz)) ? lerJSON(analise) : { condico
 const testemunhas = lerJSON("dados/testemunhas.json");
 const dadosEdicao = "dados/intervencoes.json";
 const edicao = existsSync(new URL(dadosEdicao, raiz)) ? lerJSON(dadosEdicao) : null;
+const dadosLongos = "dados/resumo-16n.json";
+const longa = existsSync(new URL(dadosLongos, raiz)) ? lerJSON(dadosLongos) : null;
 const js = '"use strict";\nconst resumo = ' + JSON.stringify(resumo)
   + ";\nconst testemunhas = " + JSON.stringify(testemunhas)
   + ";\nconst edicao = " + JSON.stringify(edicao)
+  + ";\nconst longa = " + JSON.stringify(longa)
   + ";\n" + ler("web/graficos.js") + "\n" + ler("web/app.js");
 const html = ler("web/index.html").replace("/* ESTILO */", () => ler("web/estilo.css"))
   .replace("/* APP */", () => js);

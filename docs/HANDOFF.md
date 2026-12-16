@@ -51,14 +51,29 @@ instale essa dependência opcional e gere o PDF.
 & .\.venv\Scripts\python.exe -m experimentos.figura
 ```
 
-## Próxima pergunta de pesquisa
+## Continuação até 16N
 
-A janela de 4N camadas é um orçamento de observação. Para estudar
-convergência temporal perto do cruzamento, uma extensão é rodar um
-plano separado até 8N ou 16N nos tamanhos de 128 a 512 qubits, com
-leituras pareadas e mais dados na vizinhança das taxas candidatas.
-Registre o novo protocolo numa base própria para distinguir as
-trajetórias e documente a janela escolhida antes da amostragem.
+O ensaio usa um banco separado e reabre a execução pelas chaves
+que faltarem. A biblioteca compilada recebe os sorteios do Python.
+Instale o compilador na mesma venv e execute a partir da raiz.
+No Windows de 64 bits, a compilação gera `work/anel.dll`.
+Com `--motor python` o coletor usa a implementação de referência.
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install --only-binary=:all: ziglang==0.17.1
+& .\.venv\Scripts\python.exe -m monitorado.nativo
+& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+& .\.venv\Scripts\python.exe -m experimentos.varrer_16n --processos 2 --csv dados/trajetorias-16n.csv
+& .\.venv\Scripts\python.exe -m experimentos.analisar_16n
+& .\.venv\Scripts\python.exe -m experimentos.figura_16n
+node web/build.mjs
+```
+
+Use `--estado` em `experimentos.varrer_16n` para ver o progresso.
+Use `--somente-exportar` com o mesmo caminho do banco para
+reexportar a coleta. O analisador verifica as chaves e as
+leituras de 4N que coincidem com a primeira série.
 
 - [Diário das etapas](diario.md)
+- [Protocolo de 16N](ensaio-16n.md)
 - [Formato dos dados](../dados/README.md)
