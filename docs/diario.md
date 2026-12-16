@@ -386,3 +386,21 @@ e permite acessar a coleta anterior. Testei a inicialização
 com os dados de 16N e a mudança entre os dois ensaios com
 uma série sintética. Registrei os comandos de coleta, retomada,
 análise e montagem no guia de reprodução.
+
+## 29 · Coleta completa e auditoria de 32N
+
+A varredura levou 38 min 08 s com dois processos. São
+480 trajetórias e 5.033.164.800 aplicações de portas
+de dois qubits. As 240 trajetórias de 1.024 qubits
+chegaram a 32.768 camadas.
+
+Conferi a integridade do SQLite, as 480 chaves do plano e
+o CSV reexportado. Nos anéis de 512 qubits, as 240 leituras
+de 8N e as 240 de 16N coincidiram com as publicadas.
+A trajetória de 1.024 qubits reexecutada com a varredura
+integral também coincidiu com as observações do banco.
+
+Dois resumos independentes saíram idênticos. Os 25 testes
+passaram e o HTML foi conferido com os dados da coleta.
+Comparei os hashes dos conjuntos publicados antes de 32N e
+calculei os hashes dos novos arquivos.
