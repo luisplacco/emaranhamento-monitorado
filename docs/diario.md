@@ -260,3 +260,22 @@ blocos com taxas distintas e alternância de paridade. Um teste
 suplementar conferiu as três leituras completas em 32 qubits.
 O coletor confirma cada trajetória concluída no SQLite para
 que uma interrupção permita retomar pelas chaves que faltam.
+
+## 20 · Raízes, ambiguidades e erro amostral
+
+O analisador interpola a diferença de I₃ entre anéis. Ele guarda
+passagens em ambas as direções, igualdades de borda, toques e
+platôs. A raiz única usada nos intervalos exige uma passagem
+descendente, sem inversão, toque ou platô na janela. Igualdades
+na borda ficam disponíveis como diagnóstico. Nos intervalos do
+deslocamento, a fração de réplicas retidas quantifica quanto a
+seleção de raízes condiciona a leitura.
+
+Um teste sintético usa três tempos idênticos por construção.
+Em todas as réplicas retidas, a diferença da raiz é zero.
+Outros testes cobrem interpolação, cruzamento que cai exatamente
+na grade, platô e raiz adicional.
+
+O PDF põe a diferença de I₃ em função de p para os dois pares
+de tamanho e os três tempos. As barras de 95% reamostram as
+trajetórias de cada condição. A faixa cinza marca 15,5% a 16,5%.
