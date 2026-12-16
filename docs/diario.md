@@ -490,3 +490,17 @@ Cada ensaio liga ao próprio relatório e mostra os marcos
 correspondentes. Testei a navegação com o arquivo publicado
 e com uma série sintética de 64N. Registrei no guia os
 comandos de compilação, coleta, retomada e análise.
+
+## 36 · Conferência durante a execução de 64N
+
+Reexecutei a trajetória de índice zero em 2.048 qubits e
+taxa de 16%. Nesta segunda execução, o Python gerou as
+portas e os locais de medida em blocos de 2.048 camadas.
+A biblioteca aplicou esses blocos e registrou os mesmos
+doze valores em 16N, 32N e 64N que a coleta com sorteios
+compilados.
+
+Na conferência durante a execução, 159 trajetórias estavam
+completas. As 48 chaves de 1.024 qubits que também
+constavam no CSV anterior coincidiram em 16N e 32N.
+As taxas centrais seguem até 64 trajetórias por condição.
