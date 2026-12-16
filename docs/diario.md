@@ -325,3 +325,13 @@ com os dados efetivos. O relatório documenta a sensibilidade
 inclui o HTML autônomo e a nova figura em PDF.
 
 - [Versão 1.1 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.1.0)
+
+## 24 · Plano dos anéis de 512 e 1.024 qubits
+
+Fixei cinco taxas, 48 trajetórias por condição e leituras em
+8N, 16N e 32N. Mantive as sementes de 512 qubits para conferir
+as duas primeiras observações com a coleta anterior. A faixa
+de interesse e o critério de cruzamento foram registrados
+antes da simulação.
+
+- [Protocolo de 32N](ensaio-32n.md)
