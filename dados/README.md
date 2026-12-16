@@ -1,5 +1,24 @@
 # Dados reproduzíveis
 
+## Continuação até 16N
+
+[trajetorias-16n.csv](trajetorias-16n.csv) guarda as 1.008
+trajetórias dos anéis de 128, 256 e 512 qubits. Depois da
+chave `n,p_ppm,trajetoria`, cada bloco tem `s`, `i3`,
+`medidas` e `aleatorias`, com sufixo `_4n`, `_8n` ou
+`_16n`. Os contadores são cumulativos. As três leituras
+da mesma linha compartilham a trajetória.
+
+[resumo-16n.json](resumo-16n.json) contém a análise por condição,
+as diferenças de I₃ entre os pares e a fração de raízes válidas
+nas réplicas de bootstrap. As posições das raízes e os
+deslocamentos ficam em ppm. Divida por 10.000 para obter
+porcentagem ou pontos percentuais, respectivamente.
+Os hashes ficam em [SHA256SUMS-16n](SHA256SUMS-16n).
+[Protocolo e resultados](../docs/ensaio-16n.md)
+
+## Coleta inicial até 4N
+
 O plano da varredura está em [experimentos/plano.json](../experimentos/plano.json).
 A semente mestra é 20261215. Os índices de trajetória começam em zero.
 As taxas de medição aparecem em partes por milhão (`p_ppm`). Por exemplo,

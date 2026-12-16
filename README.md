@@ -7,6 +7,12 @@ guardar todas as amplitudes do estado.
 
 ## Resultados
 
+A continuação até 16N comparou os anéis de 256 e 512 qubits.
+O cruzamento de I₃ ficou em **15,99%** após 8.192 camadas no
+anel maior. O intervalo de 95% da raiz única foi de 15,89% a
+16,29%. [Experimento até 16N](docs/ensaio-16n.md) ·
+[Figura do cruzamento](dados/figura-16n.pdf)
+
 A varredura reúne 11.668 trajetórias, com uma exploração em
 512 qubits. Em 256 qubits, a entropia média de meia cadeia caiu
 de 55,78 bits a 6% de medição para 6,53 bits a 16%. O cruzamento

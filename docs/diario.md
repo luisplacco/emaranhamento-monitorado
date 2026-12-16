@@ -310,3 +310,18 @@ de cada trajetória coincidiram com o motor compilado.
 Os 24 testes passaram, e duas execuções da análise geraram
 o mesmo resumo. Guardei os hashes dos três arquivos de 16N
 e conferi os hashes do conjunto anterior.
+
+## 23 · Leitura dos cruzamentos em 16N
+
+O par 256–512 deu raiz única em 15,99% em 16N. Em 8N,
+ela ficou em 15,95%. As curvas em 4N ainda tiveram duas
+passagens de direções opostas. Na comparação pareada entre
+8N e 16N, 90,73% das réplicas tiveram uma raiz em cada tempo.
+O intervalo da mudança foi de −0,60 a +0,47 ponto percentual.
+
+Conferi a figura renderizada e a troca de tamanhos no HTML
+com os dados efetivos. O relatório documenta a sensibilidade
+à janela, os dados e a reprodução do ensaio. A versão 1.1
+inclui o HTML autônomo e a nova figura em PDF.
+
+- [Versão 1.1 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.1.0)

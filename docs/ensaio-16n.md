@@ -47,3 +47,61 @@ servem para interpretar casos ambíguos.
 - [Plano em JSON](../experimentos/plano_16n.json)
 - [Relatório a 4N](resultados.md)
 - [Zabalo et al., cruzamento de informação mútua tripartida](https://arxiv.org/abs/1911.00008)
+
+## Resultados
+
+A coleta levou 10 min 35 s com dois processos e completou todas
+as 1.008 trajetórias. As 336 trajetórias de 512 qubits chegaram
+a 8.192 camadas. As 496 leituras compartilhadas com a primeira
+varredura coincidiram em S(AB), I₃ e nos dois contadores de
+medição em 4N.
+
+### Comparação entre 256 e 512 qubits
+
+| Profundidade | Passagens nas curvas médias | Réplicas com raiz única | Réplicas com raiz única entre 15,5% e 16,5% |
+| --- | --- | ---: | ---: |
+| 4N | 16,17% descendente e 16,93% ascendente | 33,65% | 32,13% |
+| 8N | 15,95% descendente | 90,78% | 86,68% |
+| 16N | **15,99% descendente** | **99,90%** | **99,88%** |
+
+Em 16N, o intervalo de bootstrap de 95% para a raiz única
+foi de **15,89% a 16,29%**. O intervalo usa as réplicas nas quais
+a passagem foi identificada de forma única. Em 8N, ficou entre
+15,65% e 16,63%. A raiz das médias mudou 0,04 ponto percentual
+de 8N para 16N. Na comparação pareada, 90,73% das réplicas
+tiveram uma raiz em ambos os tempos. Nelas, a mediana do
+deslocamento foi +0,04 ponto percentual e o intervalo de 95%
+foi de −0,60 a +0,47 ponto percentual.
+
+A vizinhança de 16% se manteve no ensaio prolongado. O intervalo
+do deslocamento ainda alcança −0,60 ponto percentual. Isso limita
+a conclusão de estabilidade dentro de meio ponto percentual.
+Para 4N e 16N, apenas 33,63% das réplicas tiveram uma raiz única
+em ambos os tempos, o que torna essa comparação mais dependente
+da seleção de raízes.
+
+Perto do cruzamento, o tempo extra também mudou o próprio I₃.
+Em 512 qubits a p=15,5%, a média de I₃ passou de −1,19 bit
+em 4N para −2,40 bits em 16N. O intervalo da mudança pareada
+foi de −1,83 a −0,58 bit. Em p=16%, a média foi −0,354 bit
+nos dois tempos, com intervalo de −0,27 a +0,27 bit para a
+mudança. São dois contrastes descritivos e locais.
+
+### Comparação entre 128 e 256 qubits
+
+O cruzamento descendente das médias em 16N foi de 16,20%.
+A raiz foi única em 82,35% das réplicas. O intervalo condicional
+foi de 15,81% a 16,81%. Entre 4N, 8N e 16N, os cruzamentos
+descendentes das médias foram 15,81%, 16,17% e 16,20%. Em 8N,
+houve também uma passagem ascendente perto de 16,90%.
+
+Os valores se referem a profundidades e tamanhos finitos. A
+interpolação usa taxas separadas por 0,5 ponto percentual nas
+proximidades do cruzamento. Os intervalos de bootstrap medem
+o erro amostral e não incluem possíveis efeitos de curvatura
+entre as taxas nem ajustes por múltiplos contrastes.
+
+- [Figura em PDF](../dados/figura-16n.pdf)
+- [Dados por trajetória](../dados/trajetorias-16n.csv)
+- [Resumo das réplicas e cruzamentos](../dados/resumo-16n.json)
+- [Comandos para reproduzir](HANDOFF.md#continuação-até-16n)
