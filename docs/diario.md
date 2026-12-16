@@ -377,3 +377,12 @@ medições aleatórias interrompe a conferência. Rodei outra
 vez a análise de 16N e reproduzi o JSON publicado. A
 figura de 32N usa os mesmos intervalos de bootstrap e a
 mesma faixa de referência em torno de 16%.
+
+## 28 · Seletor dos ensaios no laboratório
+
+O gráfico e a tabela exibem os três marcos do ensaio
+selecionado. A página abre na série mais longa disponível
+e permite acessar a coleta anterior. Testei a inicialização
+com os dados de 16N e a mudança entre os dois ensaios com
+uma série sintética. Registrei os comandos de coleta, retomada,
+análise e montagem no guia de reprodução.

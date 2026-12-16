@@ -74,6 +74,27 @@ Use `--somente-exportar` com o mesmo caminho do banco para
 reexportar a coleta. O analisador verifica as chaves e as
 leituras de 4N que coincidem com a primeira série.
 
+## Continuação até 32N
+
+Recompile o motor para incluir a evolução de 1.024 qubits.
+O coletor guarda a execução em `work/ensaio-32n.sqlite`.
+Use o mesmo comando de coleta para retomar, ou acrescente
+`--estado` para consultar o número de trajetórias completas.
+
+```powershell
+& .\.venv\Scripts\python.exe -m monitorado.nativo
+& .\.venv\Scripts\python.exe -m experimentos.varrer_32n --processos 2 --csv dados/trajetorias-32n.csv
+& .\.venv\Scripts\python.exe -m experimentos.analisar_32n
+& .\.venv\Scripts\python.exe -m experimentos.figura_32n
+node web/build.mjs
+```
+
+O analisador compara as leituras compartilhadas de 8N e
+16N com `dados/trajetorias-16n.csv`. O HTML incorpora os
+dois ensaios, e o seletor de profundidade máxima controla o
+gráfico e a tabela. O PDF usa o mesmo resumo da página.
+
 - [Diário das etapas](diario.md)
 - [Protocolo de 16N](ensaio-16n.md)
+- [Protocolo de 32N](ensaio-32n.md)
 - [Formato dos dados](../dados/README.md)

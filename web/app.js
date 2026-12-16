@@ -159,21 +159,35 @@ function iniciarVarredura() {
 }
 
 function iniciarCruzamentoLongo() {
-  if (!longa || !longa.pares.length) return;
+  const ensaios = [{ limite: 16, resumo: longa }, { limite: 32, resumo: longa32 }]
+    .filter(e => e.resumo?.pares.length);
+  if (!ensaios.length) return;
+  const ensaio = porId("ensaio-cruzamento");
   const seletor = porId("par-cruzamento");
   const curva = porId("cruzamento-grafico");
-  const marcos = ["4n", "8n", "16n"];
-  porId("legenda-cruzamento-tempos").replaceChildren(...marcos.map((tempo, i) => {
-    const item = document.createElement("span");
-    item.style.color = CORES[i];
-    item.textContent = "● " + tempo.toUpperCase();
-    return item;
-  }));
-  for (const [i, par] of longa.pares.entries()) opcao(seletor, i, par.tamanhos.join(" e "));
-  seletor.value = String(longa.pares.length - 1);
+  for (const [i, e] of ensaios.entries()) opcao(ensaio, i, "Até " + e.limite + "N");
+  ensaio.value = String(ensaios.length - 1);
+  porId("controle-ensaio-cruzamento").hidden = ensaios.length < 2;
+
+  function preencherPares() {
+    const { limite, resumo } = ensaios[Number(ensaio.value)];
+    seletor.replaceChildren();
+    for (const [i, par] of resumo.pares.entries()) opcao(seletor, i, par.tamanhos.join(" e "));
+    seletor.value = String(resumo.pares.length - 1);
+    porId("relatorio-cruzamento").href =
+      "https://github.com/luisplacco/emaranhamento-monitorado/blob/main/docs/ensaio-" + limite + "n.md";
+    atualizar();
+  }
 
   function atualizar() {
-    const par = longa.pares[Number(seletor.value)];
+    const par = ensaios[Number(ensaio.value)].resumo.pares[Number(seletor.value)];
+    const marcos = Object.keys(par.tempos);
+    porId("legenda-cruzamento-tempos").replaceChildren(...marcos.map((tempo, i) => {
+      const item = document.createElement("span");
+      item.style.color = CORES[i];
+      item.textContent = "● " + tempo.toUpperCase();
+      return item;
+    }));
     const [a, b] = par.tamanhos;
     texto("legenda-cruzamento", "I₃(" + a + ") menos I₃(" + b + ") (bits)");
     const linhas = marcos.map(tempo => {
@@ -196,9 +210,10 @@ function iniciarCruzamentoLongo() {
   }
   porId("link-cruzamento-longo").hidden = false;
   porId("cruzamento-longo").hidden = false;
+  ensaio.addEventListener("change", preencherPares);
   seletor.addEventListener("change", atualizar);
+  preencherPares();
   new ResizeObserver(atualizar).observe(curva);
-  atualizar();
 }
 
 function iniciarMemoria() {
