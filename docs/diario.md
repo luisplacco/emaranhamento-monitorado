@@ -293,3 +293,20 @@ e reabri o plano para acrescentar outras quatro. O CSV resultante
 foi idêntico ao do Python em uma execução única. A primeira
 conferência da coleta em andamento também reproduziu 112
 prefixos históricos de 4N.
+
+## 22 · Coleta completa e auditoria
+
+A coleta de 1.008 trajetórias levou 10 min 35 s com dois
+processos. Aplicou 924.844.032 portas de dois qubits. Cada
+tamanho teve 336 trajetórias. Em 512 qubits, todas chegaram
+a 8.192 camadas.
+
+Conferi o SQLite, as chaves e dois arquivos CSV exportados
+separadamente. As 496 leituras de 4N em comum com a coleta
+anterior coincidiram nas quatro colunas. Reexecutei uma
+trajetória por tamanho em Python até 16N. As doze leituras
+de cada trajetória coincidiram com o motor compilado.
+
+Os 24 testes passaram, e duas execuções da análise geraram
+o mesmo resumo. Guardei os hashes dos três arquivos de 16N
+e conferi os hashes do conjunto anterior.
