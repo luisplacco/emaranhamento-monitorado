@@ -3,6 +3,7 @@
 from array import array
 import ctypes as c
 from functools import lru_cache
+from math import ceil
 from pathlib import Path
 import platform
 import subprocess
@@ -14,7 +15,7 @@ from .clifford import indices_das_saidas, mapas
 
 SUFIXO = {"win32": ".dll", "darwin": ".dylib"}.get(sys.platform, ".so")
 BIBLIOTECA = Path("work") / ("anel" + SUFIXO)
-MAX_QUBITS = 1024
+MAX_QUBITS = 2048
 
 
 def compilar(destino=BIBLIOTECA):
@@ -48,6 +49,18 @@ def carregar(caminho, agrupado=False):
     return entrada
 
 
+@lru_cache(maxsize=None)
+def carregar_gerador(caminho):
+    entrada = getattr(c.CDLL(str(caminho)), "anel_avancar_gerado", None)
+    if entrada is not None:
+        p32 = c.POINTER(c.c_uint32)
+        p64 = c.POINTER(c.c_uint64)
+        entrada.argtypes = [p64, c.c_uint, c.c_uint, c.c_uint, c.c_char_p, p64,
+                            p32, p32, c.c_uint64, p32]
+        entrada.restype = c.c_uint32
+    return entrada
+
+
 @lru_cache(maxsize=1)
 def mapa_de_bytes():
     return bytes(mascara for mapa, _ in mapas() for mascara in indices_das_saidas(mapa))
@@ -60,11 +73,18 @@ class EvolucaoNativa:
         if sys.byteorder != "little":
             raise ValueError("O motor compilado usa a ordem de bytes little-endian.")
         agrupado = n > 512
-        self._avancar = carregar(Path(biblioteca).resolve(), agrupado)
+        caminho = Path(biblioteca).resolve()
+        self._gerar = carregar_gerador(caminho) if n >= 1024 else None
+        if n > 1024 and self._gerar is None:
+            raise RuntimeError("Recompile a biblioteca com python -m monitorado.nativo.")
+        self._avancar = carregar(caminho, agrupado)
         self._circuito = Circuito(n, semente)
         self._palavras = (n + 63) // 64
         grupos = (2 * n + 15) // 16
         self._suportes = ((c.c_uint64 * (grupos * self._palavras))(),) if agrupado else ()
+        if self._gerar is not None:
+            portas, medidas = self._circuito.portas, self._circuito.medidas
+            self._estados_rng = tuple((c.c_uint32 * 625)(*r.getstate()[1]) for r in (portas, medidas))
         self._colunas = array("Q", [0]) * (2 * n * self._palavras)
         self._ponteiro = (c.c_uint64 * len(self._colunas)).from_buffer(self._colunas)
         for q in range(n):
@@ -80,6 +100,17 @@ class EvolucaoNativa:
             raise ValueError("Informe camadas positivas e uma taxa entre zero e um milhão.")
         if anel.n * camadas > 2 ** 32 - 1 or anel.rodada + camadas > 2 ** 32 - 1:
             raise ValueError("O bloco ultrapassa a capacidade de contagem do motor.")
+        if self._gerar is not None:
+            # random.Random usa uma grade binária de 53 bits no intervalo [0, 1).
+            limiar = ceil((p_ppm / 1_000_000) * (1 << 53))
+            medidas_aplicadas = c.c_uint32()
+            aleatorias = self._gerar(self._ponteiro, anel.n, anel.rodada, camadas,
+                                     mapa_de_bytes(), *self._suportes, *self._estados_rng,
+                                     limiar, c.byref(medidas_aplicadas))
+            anel.rodada += camadas
+            anel.total_medidas += medidas_aplicadas.value
+            anel.total_aleatorias += aleatorias
+            return
         sortear_porta = anel.portas.randrange
         portas = array("H", (sortear_porta(720) for _ in range(camadas * anel.n // 2)))
         if p_ppm == 0:

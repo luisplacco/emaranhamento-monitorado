@@ -430,3 +430,24 @@ O plano preserva a chave das trajetórias já publicadas
 em 1.024 qubits.
 
 - [Protocolo de 64N](ensaio-64n.md)
+
+## 32 · Sorteios compilados e tabelas de 2.048 qubits
+
+Passei os estados dos dois geradores aleatórios do Python
+ao motor compilado. O primeiro mantém a rejeição usada em
+`randrange(720)`. O segundo usa os mesmos 53 bits de
+`random()` e os compara a um limiar inteiro. Assim o motor
+pode evoluir o circuito sem materializar as listas de
+portas e locais de medição para cada bloco.
+
+Organizei o suporte dos grupos para ler pivôs consecutivos.
+Uma porta cujas duas entradas estão no mesmo grupo preserva
+a validade do suporte atual. Testei taxas de zero a 100%,
+paridades distintas e anéis de até 2.048 qubits. Os estados
+dos sorteios, as colunas da tabela e os contadores
+coincidiram com o simulador em Python.
+
+Em uma medição de tempo a 16%, o motor fez 8.192 camadas
+em 1.024 qubits em 0,63 s e 16.384 camadas em 2.048 qubits
+em 3,28 s. Esses circuitos de teste usaram uma semente
+separada da coleta.
