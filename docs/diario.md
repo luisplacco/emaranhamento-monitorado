@@ -235,3 +235,13 @@ publica o HTML autônomo, a figura e os hashes dos dados.
 - [Relatório experimental](resultados.md)
 - [Reconstrução da coleta e da página](HANDOFF.md)
 - [Versão 1.0 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.0.0)
+
+## 18 · Plano para observar até 16N
+
+Fixei sete taxas e 48 trajetórias por condição, nos anéis de
+128, 256 e 512 qubits. Reutilizo a chave aleatória anterior
+onde existe sobreposição. O plano define as leituras pareadas
+e como distinguir uma mudança de sinal de um encontro entre
+curvas que já chegaram a zero.
+
+- [Protocolo de 16N](ensaio-16n.md)

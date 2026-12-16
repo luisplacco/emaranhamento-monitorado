@@ -1,0 +1,32 @@
+{
+  "semente": 20261215,
+  "tamanhos": [
+    128,
+    256,
+    512
+  ],
+  "taxas_ppm": [
+    140000,
+    150000,
+    155000,
+    160000,
+    165000,
+    170000,
+    180000
+  ],
+  "repeticoes": 48,
+  "profundidades": [
+    4,
+    8,
+    16
+  ],
+  "janela_cruzamento_ppm": [
+    150000,
+    170000
+  ],
+  "vizinhanca_ppm": [
+    155000,
+    165000
+  ],
+  "replicas": 4000
+}
