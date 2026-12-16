@@ -419,3 +419,14 @@ os hashes dos dados da coleta. Conferi a figura renderizada
 e a troca entre os dois ensaios no laboratório.
 
 - [Versão 1.2 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.2.0)
+
+## 31 · Plano para 64N
+
+Fixei a grade de 15,50% a 16,50% com passo de 0,25 ponto
+percentual. As três taxas centrais têm 64 réplicas de
+simulação em cada tamanho e as pontas têm 16. As
+observações em 16N, 32N e 64N vêm da mesma trajetória.
+O plano preserva a chave das trajetórias já publicadas
+em 1.024 qubits.
+
+- [Protocolo de 64N](ensaio-64n.md)
