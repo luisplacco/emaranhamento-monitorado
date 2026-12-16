@@ -7,6 +7,12 @@ guardar todas as amplitudes do estado.
 
 ## Resultados
 
+Até 32N, o par de **512 e 1.024 qubits** apresentou cruzamento
+em **16,25%** nas curvas médias. A raiz foi única em 69,38% das
+réplicas. Em 16N, a diferença entre as médias formou um platô
+entre 16,5% e 17%. [Experimento até 32N](docs/ensaio-32n.md) ·
+[Figura dos dois tamanhos](dados/figura-32n.pdf)
+
 A continuação até 16N comparou os anéis de 256 e 512 qubits.
 O cruzamento de I₃ ficou em **15,99%** após 8.192 camadas no
 anel maior. O intervalo de 95% da raiz única foi de 15,89% a

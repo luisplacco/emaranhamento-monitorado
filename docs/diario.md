@@ -404,3 +404,18 @@ Dois resumos independentes saíram idênticos. Os 25 testes
 passaram e o HTML foi conferido com os dados da coleta.
 Comparei os hashes dos conjuntos publicados antes de 32N e
 calculei os hashes dos novos arquivos.
+
+## 30 · O cruzamento a 32N
+
+O par de 512 e 1.024 qubits deu 16,25% em 32N. A raiz
+foi única em 69,38% das réplicas. Em 16N, as diferenças
+médias zeraram em 16,5% e 17%. Só 21,73% das réplicas
+permitiram comparar duas raízes únicas em 16N e 32N.
+O relatório registra as diferenças de I₃ perto da raiz
+e a incerteza do deslocamento.
+
+A versão 1.2 reúne o HTML autônomo, a figura em PDF e
+os hashes dos dados da coleta. Conferi a figura renderizada
+e a troca entre os dois ensaios no laboratório.
+
+- [Versão 1.2 para download](https://github.com/luisplacco/emaranhamento-monitorado/releases/tag/v1.2.0)

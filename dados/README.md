@@ -1,5 +1,20 @@
 # Dados reproduzíveis
 
+## Continuação até 32N
+
+[trajetorias-32n.csv](trajetorias-32n.csv) guarda 480 trajetórias
+de 512 e 1.024 qubits. A chave usa `n,p_ppm,trajetoria`.
+Os blocos de observáveis e contadores têm sufixos `_8n`,
+`_16n` e `_32n`. Cada contador soma os eventos ocorridos
+desde o início da trajetória até a leitura correspondente.
+
+[resumo-32n.json](resumo-32n.json) contém as curvas, as raízes
+e seus diagnósticos. Divida as posições ou deslocamentos
+em ppm por 10.000 para obter porcentagens ou pontos
+percentuais. As somas dos arquivos estão em
+[SHA256SUMS-32n](SHA256SUMS-32n).
+[Protocolo e resultados](../docs/ensaio-32n.md)
+
 ## Continuação até 16N
 
 [trajetorias-16n.csv](trajetorias-16n.csv) guarda as 1.008
