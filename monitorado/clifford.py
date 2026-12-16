@@ -48,8 +48,9 @@ def mapas():
 @lru_cache(maxsize=1)
 def aplicadores():
     """Transpõe as colunas do mapa para selecionar XORs de colunas da tabela."""
-    return tuple(
-        itemgetter(*(sum(((col >> i) & 1) << j for j, col in enumerate(mapa))
-                     for i in range(4)))
-        for mapa, _ in mapas()
-    )
+    return tuple(itemgetter(*indices_das_saidas(mapa)) for mapa, _ in mapas())
+
+
+def indices_das_saidas(mapa):
+    return tuple(sum(((col >> i) & 1) << j for j, col in enumerate(mapa))
+                 for i in range(4))

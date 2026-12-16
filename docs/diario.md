@@ -245,3 +245,18 @@ e como distinguir uma mudança de sinal de um encontro entre
 curvas que já chegaram a zero.
 
 - [Protocolo de 16N](ensaio-16n.md)
+
+## 19 · Motor compilado e retomada
+
+A evolução em C recebe os sorteios do Python. Ela representa
+cada coluna estabilizadora em palavras de 64 bits e devolve
+as colunas para a rotina de entropia já usada na varredura
+anterior. No Windows, a biblioteca tem uma entrada mínima e
+dispensa a biblioteca de execução da linguagem C.
+
+Comparei todas as colunas e os contadores de medidas em oito
+tamanhos de 4 a 512 qubits, duas sementes por tamanho, quatro
+blocos com taxas distintas e alternância de paridade. Um teste
+suplementar conferiu as três leituras completas em 32 qubits.
+O coletor confirma cada trajetória concluída no SQLite para
+que uma interrupção permita retomar pelas chaves que faltam.

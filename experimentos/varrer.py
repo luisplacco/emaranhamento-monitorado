@@ -77,11 +77,11 @@ def rodar(db, plano, faltam, processos):
             print(f"{finalizados}/{len(faltam)} novas trajetórias · n={n} p={p/1e6:g}", flush=True)
 
 
-def exportar(destino, chaves, exportaveis):
+def exportar(destino, chaves, exportaveis, *, colunas=COLUNAS):
     temporario = destino.with_suffix(destino.suffix + ".tmp")
     with temporario.open("w", encoding="utf8", newline="") as f:
         tab = writer(f, lineterminator="\n")
-        tab.writerow(COLUNAS)
+        tab.writerow(colunas)
         tab.writerows(exportaveis[c] for c in chaves if c in exportaveis)
     temporario.replace(destino)
 
