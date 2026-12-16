@@ -31,16 +31,27 @@ def ler_plano(caminho, marcos=MARCOS):
     if tuple(plano["profundidades"]) != marcos:
         raise ValueError(f"Profundidades incompatíveis com os marcos {marcos}.")
     ns, ps = plano["tamanhos"], plano["taxas_ppm"]
+    por_taxa = plano.get("repeticoes_por_taxa_ppm")
+    if por_taxa is not None and set(por_taxa) != {str(p) for p in ps}:
+        raise ValueError("Informe as repetições de todas as taxas do plano.")
     if (not ns or not ps or len(set(ns)) != len(ns) or len(set(ps)) != len(ps)
             or any(n < 4 or n > MAX_QUBITS or n % 4 for n in ns)
-            or any(not 0 <= p <= 1_000_000 for p in ps) or plano["repeticoes"] < 1):
+            or any(not 0 <= p <= 1_000_000 for p in ps)
+            or any(type(repeticoes_na_taxa(plano, p)) is not int or repeticoes_na_taxa(plano, p) < 1
+                   for p in ps)):
         raise ValueError("Tamanhos, taxas ou repetições inválidos no plano.")
     return plano
 
 
+def repeticoes_na_taxa(plano, p):
+    if "repeticoes_por_taxa_ppm" in plano:
+        return plano["repeticoes_por_taxa_ppm"][str(p)]
+    return plano["repeticoes"]
+
+
 def chaves_do_plano(plano):
     return [(n, p, i) for n in plano["tamanhos"] for p in plano["taxas_ppm"]
-            for i in range(plano["repeticoes"])]
+            for i in range(repeticoes_na_taxa(plano, p))]
 
 
 def simular(tarefa, marcos=MARCOS):

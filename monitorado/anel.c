@@ -25,10 +25,10 @@ typedef uint64_t quatro_palavras __attribute__((vector_size(32), aligned(8), may
 
 INLINE quatro_palavras combinar(quatro_palavras a, quatro_palavras b,
                                 quatro_palavras c, quatro_palavras d, unsigned mascara) {
-    return (a & (0ULL - (mascara & 1U)))
-         ^ (b & (0ULL - ((mascara >> 1) & 1U)))
-         ^ (c & (0ULL - ((mascara >> 2) & 1U)))
-         ^ (d & (0ULL - ((mascara >> 3) & 1U)));
+    return (a & (uint64_t)(0ULL - (mascara & 1U)))
+         ^ (b & (uint64_t)(0ULL - ((mascara >> 1) & 1U)))
+         ^ (c & (uint64_t)(0ULL - ((mascara >> 2) & 1U)))
+         ^ (d & (uint64_t)(0ULL - ((mascara >> 3) & 1U)));
 }
 
 INLINE void porta_vetorial(uint64_t *xa, uint64_t *xb, uint64_t *za, uint64_t *zb,

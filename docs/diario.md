@@ -451,3 +451,20 @@ Em uma medição de tempo a 16%, o motor fez 8.192 camadas
 em 1.024 qubits em 0,63 s e 16.384 camadas em 2.048 qubits
 em 3,28 s. Esses circuitos de teste usaram uma semente
 separada da coleta.
+
+## 33 · Retomada com contagens por taxa
+
+O coletor recebe a contagem de trajetórias de cada taxa e
+reabre o SQLite pelas chaves que faltam. Num plano curto,
+completei quatro trajetórias, ampliei de forma desigual as
+duas taxas e retomei as seis restantes. O CSV coincidiu
+com o da execução em Python em uma única etapa. Também
+reexportei o banco de 32N e confirmei o CSV anterior.
+
+A compilação de conferência para Linux apontou uma
+diferença entre os tipos de inteiros de 64 bits das duas
+plataformas. Explicitei o tipo das máscaras vetoriais e
+confirmei a compilação para Linux e Windows.
+
+- [Gerador e leitura de bits do CPython 3.14](https://github.com/python/cpython/blob/3.14/Modules/_randommodule.c)
+- [Amostragem de inteiros em Random](https://github.com/python/cpython/blob/3.14/Lib/random.py)
