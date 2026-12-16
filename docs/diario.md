@@ -352,3 +352,15 @@ levou 1,09 s sob a mesma sequência de portas e medidas, com
 colunas e contadores idênticos. Os testes em Python também
 conferiram paridade, medidas e as colunas dos anéis de
 516 e 1.024 qubits.
+
+## 26 · Retomada da varredura até 32N
+
+O coletor grava cada trajetória assim que recebe as três
+leituras. A fila mantém até duas tarefas por processo e
+acrescenta outra quando uma termina. A coleta longa usa
+uma tabela e um arquivo SQLite próprios.
+
+Num plano curto, retomei quatro trajetórias de uma coleta
+de oito e obtive um CSV idêntico ao da execução em
+Python. Ao reexportar a coleta de 16N, o CSV publicado
+continuou idêntico byte a byte.
