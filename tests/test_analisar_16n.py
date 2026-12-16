@@ -7,6 +7,28 @@ from experimentos.analisar_32n import conferir_prefixos
 
 
 class Inferencia16N(unittest.TestCase):
+    def test_preserva_as_contagens_por_taxa_na_analise_de_64n(self):
+        taxas = (155_000, 160_000, 165_000)
+        tamanhos = [1024, 2048]
+        contagens = (3, 5, 4)
+        plano = {
+            "semente": 11, "taxas_ppm": taxas, "tamanhos": tamanhos,
+            "repeticoes_por_taxa_ppm": {str(p): m for p, m in zip(taxas, contagens, strict=True)},
+            "janela_cruzamento_ppm": [155_000, 165_000],
+            "vizinhanca_ppm": [155_000, 165_000], "replicas": 60,
+        }
+        dados = {}
+        for n in tamanhos:
+            for k, (p, m) in enumerate(zip(taxas, contagens, strict=True)):
+                for i in range(m):
+                    i3 = (-4 * k if n == 1024 else -5) + i
+                    dados[n, p, i] = [(2, i3, 0, 0)] * 3
+        resumo = analisar(dados, plano, (16, 32, 64))
+        self.assertEqual(resumo["trajetorias"], 24)
+        self.assertEqual([r["trajetorias"] for r in resumo["condicoes"]], list(contagens) * 2)
+        deriva = resumo["pares"][0]["deriva_raiz"]["64n-32n"]
+        self.assertEqual(deriva["ic95_condicional_ppm"], [0.0, 0.0])
+
     def test_conferencia_dos_prefixos_compara_os_mesmos_marcos(self):
         chave = 512, 160_000, 0
         anterior = {chave: [[1, -1, 3, 2], [2, -2, 8, 4], [3, -3, 14, 7]]}

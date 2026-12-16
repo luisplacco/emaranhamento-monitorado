@@ -468,3 +468,17 @@ confirmei a compilação para Linux e Windows.
 
 - [Gerador e leitura de bits do CPython 3.14](https://github.com/python/cpython/blob/3.14/Modules/_randommodule.c)
 - [Amostragem de inteiros em Random](https://github.com/python/cpython/blob/3.14/Lib/random.py)
+
+## 34 · Bootstrap com contagens diferentes
+
+O leitor verifica as chaves de acordo com a contagem de
+cada taxa. Cada condição mantém a própria contagem na
+reamostragem, e uma única seleção de linhas fornece os
+três tempos. Um ensaio sintético com três contagens
+diferentes reproduziu deslocamento exatamente zero
+quando as três leituras eram iguais.
+
+Reexecutei a análise de 32N depois da alteração e
+reproduzi o JSON publicado. A nova figura mantém as
+três profundidades no mesmo gráfico e mostra os
+intervalos amostrais junto a cada diferença de I₃.

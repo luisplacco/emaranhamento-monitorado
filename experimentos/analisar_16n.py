@@ -7,7 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
-from experimentos.varrer_16n import CAMPOS, MARCOS, PLANO, chaves_do_plano, colunas_das_leituras, ler_plano
+from experimentos.varrer_16n import (
+    CAMPOS, MARCOS, PLANO, chaves_do_plano, colunas_das_leituras, ler_plano, repeticoes_na_taxa,
+)
 from monitorado.circuito import semente_de
 
 
@@ -111,7 +113,7 @@ def analisar(dados, plano, marcos=MARCOS):
     tempos = [str(m) + "n" for m in marcos]
     taxas = sorted(plano["taxas_ppm"])
     tamanhos = sorted(plano["tamanhos"])
-    replicas, m = plano["replicas"], plano["repeticoes"]
+    replicas = plano["replicas"]
     j0, j1 = plano["janela_cruzamento_ppm"]
     v0, v1 = plano["vizinhanca_ppm"]
     janela = [p for p in taxas if j0 <= p <= j1]
@@ -119,6 +121,7 @@ def analisar(dados, plano, marcos=MARCOS):
     tabela, valores, boots = [], {}, {}
     for n in tamanhos:
         for p in taxas:
+            m = repeticoes_na_taxa(plano, p)
             ensaios = np.array([dados[n, p, i] for i in range(m)])[:, :, :2]
             rng = np.random.default_rng(semente_de(plano["semente"], "bootstrap-16n-v1", n, p))
             reamostras = rng.integers(0, m, size=(replicas, m))
