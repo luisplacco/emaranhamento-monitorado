@@ -9,7 +9,7 @@ from experimentos.varrer_16n import simular
 @unittest.skipUnless(Path(BIBLIOTECA).is_file(), "Compile com python -m monitorado.nativo")
 class MotorNativo(unittest.TestCase):
     def test_reproduz_colunas_em_anéis_de_larguras_diferentes(self):
-        for n in (4, 60, 64, 68, 128, 192, 256, 512):
+        for n in (4, 60, 64, 68, 128, 192, 256, 512, 516, 1024):
             for semente in (31813, 201612):
                 with self.subTest(n=n, semente=semente):
                     python = Circuito(n, semente)

@@ -335,3 +335,20 @@ de interesse e o critério de cruzamento foram registrados
 antes da simulação.
 
 - [Protocolo de 32N](ensaio-32n.md)
+
+## 25 · Medições em tabelas de 1.024 qubits
+
+Ampliei o motor a 16 palavras de 64 bits por coluna. Cada
+grupo de 16 colunas guarda um OR que inclui todos os bits
+presentes no grupo. Encontro o pivô da medida e pulo os
+grupos cujo OR não contém esse bit. As operações podem
+adicionar bits ao OR de forma conservadora. Quando a
+medição zera o pivô em todas as colunas, limpo o mesmo bit
+no OR e recoloco o bit na coluna Z medida.
+
+Em um ensaio de 2.048 camadas, a 16% e 1.024 qubits, o
+motor agrupado levou 0,62 s. A varredura integral da tabela
+levou 1,09 s sob a mesma sequência de portas e medidas, com
+colunas e contadores idênticos. Os testes em Python também
+conferiram paridade, medidas e as colunas dos anéis de
+516 e 1.024 qubits.

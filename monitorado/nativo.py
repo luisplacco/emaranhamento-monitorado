@@ -14,6 +14,7 @@ from .clifford import indices_das_saidas, mapas
 
 SUFIXO = {"win32": ".dll", "darwin": ".dylib"}.get(sys.platform, ".so")
 BIBLIOTECA = Path("work") / ("anel" + SUFIXO)
+MAX_QUBITS = 1024
 
 
 def compilar(destino=BIBLIOTECA):
@@ -33,10 +34,16 @@ def compilar(destino=BIBLIOTECA):
 
 
 @lru_cache(maxsize=None)
-def carregar(caminho):
-    entrada = c.CDLL(str(caminho)).anel_avancar
+def carregar(caminho, agrupado=False):
+    dll = c.CDLL(str(caminho))
+    try:
+        entrada = dll.anel_avancar_agrupado if agrupado else dll.anel_avancar
+    except AttributeError as erro:
+        raise RuntimeError("Recompile a biblioteca com python -m monitorado.nativo.") from erro
     entrada.argtypes = [c.POINTER(c.c_uint64), c.c_uint, c.c_uint, c.c_uint,
                         c.c_char_p, c.POINTER(c.c_uint16), c.c_char_p]
+    if agrupado:
+        entrada.argtypes = [*entrada.argtypes, c.POINTER(c.c_uint64)]
     entrada.restype = c.c_uint32
     return entrada
 
@@ -48,13 +55,16 @@ def mapa_de_bytes():
 
 class EvolucaoNativa:
     def __init__(self, n, semente, biblioteca=BIBLIOTECA):
-        if not 4 <= n <= 512 or n % 4:
-            raise ValueError("Use de 4 a 512 qubits, em múltiplos de quatro.")
+        if not 4 <= n <= MAX_QUBITS or n % 4:
+            raise ValueError(f"Use de 4 a {MAX_QUBITS} qubits, em múltiplos de quatro.")
         if sys.byteorder != "little":
             raise ValueError("O motor compilado usa a ordem de bytes little-endian.")
-        self._avancar = carregar(Path(biblioteca).resolve())
+        agrupado = n > 512
+        self._avancar = carregar(Path(biblioteca).resolve(), agrupado)
         self._circuito = Circuito(n, semente)
         self._palavras = (n + 63) // 64
+        grupos = (2 * n + 15) // 16
+        self._suportes = ((c.c_uint64 * (grupos * self._palavras))(),) if agrupado else ()
         self._colunas = array("Q", [0]) * (2 * n * self._palavras)
         self._ponteiro = (c.c_uint64 * len(self._colunas)).from_buffer(self._colunas)
         for q in range(n):
@@ -80,7 +90,7 @@ class EvolucaoNativa:
             medidas = bytes(random() < p for _ in range(camadas * anel.n))
         vetor = (c.c_uint16 * len(portas)).from_buffer(portas)
         aleatorias = self._avancar(self._ponteiro, anel.n, anel.rodada, camadas,
-                                   mapa_de_bytes(), vetor, medidas)
+                                   mapa_de_bytes(), vetor, medidas, *self._suportes)
         anel.rodada += camadas
         anel.total_medidas += medidas.count(1)
         anel.total_aleatorias += aleatorias
